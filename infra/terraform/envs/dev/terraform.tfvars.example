@@ -1,0 +1,14 @@
+project_id            = "my-gcp-project-dev"
+region                = "europe-west1"
+service_name          = "temp-share-api"
+container_image       = "europe-west1-docker.pkg.dev/my-gcp-project-dev/temp-share-api-dev/api:latest"
+bucket_name           = "temp-share-chunks-dev"
+frontend_base_url     = "https://dev.share.example.com"
+shortcode_length      = 6
+max_file_size_mb      = 50
+min_retention_minutes = 1
+max_retention_minutes = 1440
+scheduler_cron        = "*/10 * * * *"
+cleanup_token         = "replace-with-long-random-token"
+# Optional distributed rate limiting (e.g. Upstash, Memorystore with VPC egress):
+# rate_limit_redis_url = "rediss://default:password@host:6379/0"

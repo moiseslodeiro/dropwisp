@@ -1,0 +1,233 @@
+# TempShare
+
+Encrypted temporary file sharing app.
+
+## Components
+
+| Component | Purpose | Guide |
+| --- | --- | --- |
+| Frontend | Web app (upload/download UX) | [frontend/README.md](frontend/README.md) |
+| Backend | Python FastAPI service | [backend/python/README.md](backend/python/README.md) |
+| Infrastructure | Terraform for GCP deploy | [infra/README.md](infra/README.md) |
+| Architecture/flows | Cross-cutting docs | [docs/](docs/) |
+
+## Tech stack
+
+- Frontend: Vite + TypeScript + Preact + Tailwind CSS + daisyUI
+- Backend API: Python 3.12 + FastAPI + Uvicorn + Pydantic
+- Security/crypto: Web Crypto API (client-side E2EE) + `cryptography` (server-side encryption path)
+- Storage backends: Local filesystem (`backend/tmp`) and Google Cloud Storage (`STORAGE_BACKEND=gcs`)
+- Infra: Terraform on GCP (Cloud Run, Artifact Registry, Cloud Storage, Secret Manager, Cloud Scheduler, IAM)
+
+## Prerequisites
+
+- Node.js 20+
+- Python 3.12+
+- Terraform 1.6+
+- Docker (for API image build)
+- gcloud CLI authenticated for GCP deployment
+
+## Monorepo quickstart
+
+From the repo root, run each component with its own guide:
+
+1. Frontend setup and run: [frontend/README.md](frontend/README.md)
+2. Backend setup and run: [backend/python/README.md](backend/python/README.md)
+3. Infra deploy workflow: [infra/README.md](infra/README.md)
+
+> [!TIP]
+> For a full deployment walkthrough and variables, use [infra/README.md](infra/README.md) first, then the detailed runbook in [docs/deployment-gcp.md](docs/deployment-gcp.md).
+
+## Quickstart (local)
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Notes:
+- Dev server proxies `/v1`, `/healthz`, and `/readyz` to `BACKEND_URL` (default `http://127.0.0.1:8080`).
+- Optional direct API base URL can be set with `VITE_API_BASE_URL`.
+
+### Backend (Python)
+
+```bash
+cd backend/python
+python -m venv .venv
+. .venv/Scripts/Activate.ps1
+pip install -r requirements.txt
+python run.py
+```
+
+Server defaults:
+- `APP_ENV=dev`
+- `HOST=0.0.0.0`
+- `PORT=8080`
+- `STORAGE_BACKEND=local`
+- `FRONTEND_BASE_URL=http://localhost:5173`
+
+### Run tests
+
+Frontend:
+
+```bash
+cd frontend
+npm test
+```
+
+Backend:
+
+```bash
+cd backend/python
+pytest
+```
+
+## Key behavior and limits
+
+- Password is required for upload and download.
+- New uploads require a password of at least 8 characters. Downloads accept any
+  non-empty password so older links keep working.
+- Download page route is `/d/<short-id>`.
+- Retention range is environment-dependent:
+  - Dev: 1 to 1440 minutes
+  - Prod: 10 to 1440 minutes
+- Optional single-use behavior: files can be deleted after successful download.
+
+## Useful environment variables
+
+Backend (`backend/python`):
+
+- `APP_ENV` (default: `dev`)
+- `HOST` (default: `0.0.0.0`)
+- `PORT` (default: `8080`)
+- `STORAGE_BACKEND` (`local` or `gcs`, default: `local`)
+- `CHUNK_BUCKET` (required when `STORAGE_BACKEND=gcs`)
+- `FRONTEND_BASE_URL` (used to build share URLs)
+- `MIN_RETENTION_MINUTES`, `MAX_RETENTION_MINUTES`
+- `MAX_FILE_SIZE_MB` (default: `50`)
+- `MAX_REQUEST_BODY_MB` (default: `0`; derives the HTTP body limit from `MAX_FILE_SIZE_MB`)
+- `RATE_LIMIT_TRUST_PROXY_HEADERS` (default: `false`; enable only behind a trusted proxy)
+- `RATE_LIMIT_BACKEND` (`memory` or `redis`, default: `memory`)
+- `RATE_LIMIT_REDIS_URL` (required when `RATE_LIMIT_BACKEND=redis`)
+- `SHORTCODE_LENGTH` (default: `6`)
+- `INTERNAL_CLEANUP_TOKEN` (required to authorize `/internal/cleanup`)
+
+## Bundle size check
+
+```bash
+cd frontend
+npm run build
+npm run size
+```
+
+This generates [docs/frontend-bundle-size.md](docs/frontend-bundle-size.md).
+
+## Deployment (GCP + Terraform)
+
+Reference: [docs/deployment-gcp.md](docs/deployment-gcp.md).
+
+Component runbook: [infra/README.md](infra/README.md).
+
+### 1) Build and push backend image
+
+Example for `dev` (adapt `PROJECT_ID`, `REGION`, and tags):
+
+```bash
+set PROJECT_ID=my-gcp-project-dev
+set REGION=europe-west1
+set REPO=temp-share-api-dev
+set IMAGE=api
+set TAG=v1
+
+gcloud auth configure-docker %REGION%-docker.pkg.dev
+docker build -t %REGION%-docker.pkg.dev/%PROJECT_ID%/%REPO%/%IMAGE%:%TAG% backend/python
+docker push %REGION%-docker.pkg.dev/%PROJECT_ID%/%REPO%/%IMAGE%:%TAG%
+```
+
+### 2) Configure Terraform variables
+
+Dev:
+
+```bash
+cd infra/terraform/envs/dev
+copy terraform.tfvars.example terraform.tfvars
+```
+
+Prod:
+
+```bash
+cd infra/terraform/envs/prod
+copy terraform.tfvars.example terraform.tfvars
+```
+
+Set at least:
+- `project_id`
+- `region`
+- `container_image` (the pushed image URL)
+- `bucket_name`
+- `frontend_base_url`
+- retention and scheduler values for the target environment
+
+### 3) Plan and apply
+
+Dev:
+
+```bash
+cd infra/terraform/envs/dev
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Prod:
+
+```bash
+cd infra/terraform/envs/prod
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+### 4) Validate Terraform configuration
+
+```bash
+cd infra/terraform/envs/dev
+terraform init -backend=false
+terraform validate
+
+cd ../prod
+terraform init -backend=false
+terraform validate
+```
+
+### 5) Rollback strategy
+
+- Prefer redeploying the previous stable Python image tag.
+- If infra rollback is needed, apply the previous Terraform module/version.
+
+## Transfer flow details
+
+See [docs/password-download-flow.md](docs/password-download-flow.md) for password-gated upload/download behavior.
+
+## Documentation index
+
+- [Architecture](docs/architecture.md)
+- [API contract](docs/api-contract.md)
+- [Password download flow](docs/password-download-flow.md)
+- [Deployment on GCP](docs/deployment-gcp.md)
+- [Verification checklist](docs/verification-checklist.md)
+- [Frontend bundle size report](docs/frontend-bundle-size.md)
+
+## Troubleshooting
+
+- `npm install` fails:
+  - Remove `node_modules` and lockfile, then retry.
+- Backend cannot bind port:
+  - Set a free port: `PORT=8081`.
+- Terraform provider auth error:
+  - Run `gcloud auth application-default login`.
+- Terraform state lock issues:
+  - Verify backend config and ensure only one active apply.

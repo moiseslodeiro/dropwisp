@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.bg-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgb(12 34 60 / 0.1) 1px, transparent 0);
+  background-size: 20px 20px;
+}
