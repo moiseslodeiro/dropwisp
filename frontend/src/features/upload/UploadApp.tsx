@@ -43,7 +43,7 @@ export function UploadApp() {
   return (
     <FeaturePageLayout
       maxWidthClassName="max-w-5xl"
-      title="TempShare"
+      title="Dropwisp"
       subtitle="Encrypted temporary uploads"
       main={
         <main className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

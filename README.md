@@ -1,4 +1,4 @@
-# TempShare
+# Dropwisp
 
 Encrypted temporary file sharing app.
 
@@ -57,8 +57,8 @@ Notes:
 ```bash
 cd backend/python
 python -m venv .venv
-. .venv/Scripts/Activate.ps1
-pip install -r requirements.txt
+source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
 python run.py
 ```
 
@@ -82,6 +82,7 @@ Backend:
 
 ```bash
 cd backend/python
+pip install -r requirements-dev.txt
 pytest
 ```
 
@@ -138,7 +139,7 @@ Example for `dev` (adapt `PROJECT_ID`, `REGION`, and tags):
 ```bash
 set PROJECT_ID=my-gcp-project-dev
 set REGION=europe-west1
-set REPO=temp-share-api-dev
+set REPO=dropwisp-api-dev
 set IMAGE=api
 set TAG=v1
 

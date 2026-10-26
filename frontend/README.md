@@ -1,6 +1,6 @@
-# TempShare Frontend
+# Dropwisp Frontend
 
-Preact + TypeScript web client for TempShare.
+Preact + TypeScript web client for Dropwisp.
 
 ## Stack
 

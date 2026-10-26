@@ -18,7 +18,7 @@ export function FeaturePageLayout(props: FeaturePageLayoutProps) {
       <div className={`mx-auto w-full ${props.maxWidthClassName}`}>
         <header className="mb-6 border-b border-base-300 pb-3">
           <div className="flex items-center gap-2.5">
-            <img src={logo} className="h-7 w-7 sm:h-10 sm:w-10" alt="TempShare logo" width="40" height="40" decoding="async" fetchPriority="high" />
+            <img src={logo} className="h-7 w-7 sm:h-10 sm:w-10" alt="Dropwisp logo" width="40" height="40" decoding="async" fetchPriority="high" />
             <div>
               <h1 className="text-base sm:text-xl font-bold tracking-tight" style={{ fontFamily: "Outfit, Noto Sans JP, Noto Sans, Vazirmatn, sans-serif" }}>{props.title}</h1>
               <p className="text-xs sm:text-sm text-base-content/70">{props.subtitle}</p>

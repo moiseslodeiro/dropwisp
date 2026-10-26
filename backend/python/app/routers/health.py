@@ -7,7 +7,7 @@ router = APIRouter()
 
 @router.get("/healthz")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "temp-share-api"}
+    return {"status": "ok", "service": "dropwisp-api"}
 
 
 @router.get("/readyz")

@@ -5,7 +5,7 @@ import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 PBKDF2_ITERATIONS = 600_000
-CHECK_TOKEN = b"temp-share-check"
+CHECK_TOKEN = b"dropwisp-check"
 
 
 def derive_key(password: str, salt: bytes, iterations: int = PBKDF2_ITERATIONS) -> bytes:

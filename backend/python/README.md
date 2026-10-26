@@ -1,4 +1,4 @@
-# TempShare Backend (Python)
+# Dropwisp Backend (Python)
 
 FastAPI service for uploads, downloads, encryption flows, and cleanup.
 
@@ -17,8 +17,8 @@ FastAPI service for uploads, downloads, encryption flows, and cleanup.
 
 ```bash
 python -m venv .venv
-. .venv/Scripts/Activate.ps1
-pip install -r requirements.txt
+source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
 python run.py
 ```
 
@@ -102,19 +102,20 @@ Validation is enforced in settings parsing (`Literal["local", "gcs"]`) and guard
 ## Run tests
 
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
 
 ## Build container image
 
 ```bash
-docker build -t temp-share-api-python:local .
+docker build -t dropwisp-api-python:local .
 ```
 
 Run image locally:
 
 ```bash
-docker run --rm -p 8080:8080 temp-share-api-python:local
+docker run --rm -p 8080:8080 dropwisp-api-python:local
 ```
 
 ## Navigation

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="dropwisp-title">
+  <title id="dropwisp-title">Dropwisp</title>
+  <defs>
+    <linearGradient id="dropwisp-drop" x1="15" y1="7" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="0.52" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="dropwisp-wisp" x1="26" y1="30" x2="38" y2="45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4C32 4 13 25.6 13 37.4 13 48.6 21.5 57 32 57s19-8.4 19-19.6C51 25.6 32 4 32 4Z" fill="url(#dropwisp-drop)"/>
+  <path d="M23.5 39c0-5.6 4.4-9 8.5-9 4.8 0 8.5 3.4 8.5 8.3 0 4.4-3.4 7.4-7.3 7.4-3.2 0-5.7-2.1-5.7-5 0-2.5 1.9-4.2 4.3-4.2 1.9 0 3.3 1.2 3.3 2.9" stroke="url(#dropwisp-wisp)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 13.5c.55 3.05 1.9 4.4 4.95 4.95-3.05.55-4.4 1.9-4.95 4.95-.55-3.05-1.9-4.4-4.95-4.95 3.05-.55 4.4-1.9 4.95-4.95Z" fill="#A5F3FC"/>
+</svg>

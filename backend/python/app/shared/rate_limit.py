@@ -9,7 +9,7 @@ from fastapi import Request
 from app.config import settings
 from app.shared.errors import raise_http_error
 
-logger = logging.getLogger("temp_share.rate_limit")
+logger = logging.getLogger("dropwisp.rate_limit")
 
 RATE_LIMIT_WINDOW_SECONDS = 60
 DOWNLOAD_RATE_LIMIT_MAX_ATTEMPTS = 10
@@ -18,7 +18,7 @@ UPLOAD_RATE_LIMIT_MAX_ATTEMPTS = 30
 # Hard cap so a flood of unique IPs/ids cannot grow memory without bound.
 RATE_LIMIT_MAX_BUCKETS = 10_000
 
-REDIS_KEY_PREFIX = "tempshare:ratelimit"
+REDIS_KEY_PREFIX = "dropwisp:ratelimit"
 # INCR is atomic; the TTL is only set when the counter is created.
 _REDIS_INCR_SCRIPT = """
 local current = redis.call("INCR", KEYS[1])

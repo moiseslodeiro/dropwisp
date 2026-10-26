@@ -1,6 +1,6 @@
-# TempShare Infrastructure
+# Dropwisp Infrastructure
 
-Terraform infrastructure for deploying TempShare API to GCP.
+Terraform infrastructure for deploying Dropwisp API to GCP.
 
 ## Structure
 

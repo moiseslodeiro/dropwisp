@@ -1,8 +1,8 @@
 project_id            = "my-gcp-project-dev"
 region                = "europe-west1"
-service_name          = "temp-share-api"
-container_image       = "europe-west1-docker.pkg.dev/my-gcp-project-dev/temp-share-api-dev/api:latest"
-bucket_name           = "temp-share-chunks-dev"
+service_name          = "dropwisp-api"
+container_image       = "europe-west1-docker.pkg.dev/my-gcp-project-dev/dropwisp-api-dev/api:latest"
+bucket_name           = "dropwisp-chunks-dev"
 frontend_base_url     = "https://dev.share.example.com"
 shortcode_length      = 6
 max_file_size_mb      = 50

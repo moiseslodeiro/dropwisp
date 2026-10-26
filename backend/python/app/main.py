@@ -9,12 +9,12 @@ from app.middleware import BodySizeLimitMiddleware, RequestBodyTooLarge, Securit
 from app.routers.api import router
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-logger = logging.getLogger("temp_share.api")
+logger = logging.getLogger("dropwisp.api")
 
 is_dev = settings.app_env == "dev"
 
 app = FastAPI(
-    title="temp-share-api",
+    title="dropwisp-api",
     docs_url="/docs" if is_dev else None,
     redoc_url="/redoc" if is_dev else None,
     openapi_url="/openapi.json" if is_dev else None,
