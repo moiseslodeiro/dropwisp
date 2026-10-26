@@ -1,13 +1,13 @@
 import base64
 import hashlib
 import json
-from pathlib import Path
 
 import pytest
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi import HTTPException
 
 from app.schemas import E2EEUploadRequest
+from app.storage_adapters import local
 from app.use_cases.downloads import (
     complete_client_side_e2ee_download_use_case,
     download_client_side_e2ee_use_case,
@@ -19,20 +19,16 @@ from app.use_cases.uploads import (
 )
 
 
-TMP_ROOT = Path(__file__).resolve().parents[2] / "tmp"
-MANIFESTS_ROOT = TMP_ROOT / "manifests"
-CHUNKS_ROOT = TMP_ROOT / "chunks"
-
 DELETE_TOKEN = "test-delete-token-0123456789abcdef"
 
 
 def _load_metadata(upload_id: str) -> dict:
-    manifest_path = MANIFESTS_ROOT / f"{upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload_id}.json"
     return json.loads(manifest_path.read_text(encoding="utf-8"))
 
 
 def _cleanup_server_upload(upload_id: str) -> None:
-    manifest_path = MANIFESTS_ROOT / f"{upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload_id}.json"
     if not manifest_path.exists():
         return
 
@@ -44,7 +40,7 @@ def _cleanup_server_upload(upload_id: str) -> None:
     ciphertext = base64.b64decode(metadata["files"][0].encode("ascii"))[12:]
     chunk_ids = json.loads(AESGCM(key).decrypt(nonce, ciphertext, None).decode("utf-8"))
     for chunk_id in chunk_ids:
-        chunk_path = CHUNKS_ROOT / chunk_id
+        chunk_path = local.local_chunks_root() / chunk_id
         if chunk_path.exists():
             chunk_path.unlink()
 
@@ -52,12 +48,12 @@ def _cleanup_server_upload(upload_id: str) -> None:
 
 
 def _cleanup_client_upload(upload_id: str) -> None:
-    manifest_path = MANIFESTS_ROOT / f"{upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload_id}.json"
     if manifest_path.exists():
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
         chunk_id = (metadata.get("enc") or {}).get("chunk_id")
         if chunk_id:
-            chunk_path = CHUNKS_ROOT / chunk_id
+            chunk_path = local.local_chunks_root() / chunk_id
             if chunk_path.exists():
                 chunk_path.unlink()
         manifest_path.unlink()
@@ -153,7 +149,7 @@ def test_client_side_download_complete_rejects_wrong_token():
 
 def test_client_side_download_complete_rejects_legacy_manifest_without_hash():
     upload = create_client_side_e2ee_upload_use_case(_e2ee_request())
-    manifest_path = MANIFESTS_ROOT / f"{upload.upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload.upload_id}.json"
 
     try:
         metadata = _load_metadata(upload.upload_id)

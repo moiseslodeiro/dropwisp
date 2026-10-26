@@ -12,6 +12,7 @@ from app.main import app
 from app.config import settings
 from app.routers import api as api_router
 from app.shared import rate_limit as rate_limit_shared
+from app.storage_adapters import local
 
 
 client = TestClient(app)
@@ -36,12 +37,7 @@ def _manifest_for_upload(upload_id: str, password: str) -> dict:
 
 
 def _metadata_path(upload_id: str) -> Path:
-    return (
-        Path(__file__).resolve().parents[2]
-        / "tmp"
-        / "manifests"
-        / f"{upload_id}.json"
-    )
+    return local.local_manifests_root() / f"{upload_id}.json"
 
 
 def _poc_upload(
@@ -233,7 +229,7 @@ def test_delete_when_downloaded_true_deletes_manifest_and_chunks_after_success()
     upload_id = upload.json()["upload_id"]
     manifest = _manifest_for_upload(upload_id, "12345678")
     metadata_path = _metadata_path(upload_id)
-    chunk_paths = [Path(__file__).resolve().parents[2] / "tmp" / "chunks" / chunk_id for chunk_id in manifest["chunks"]]
+    chunk_paths = [local.local_chunks_root() / chunk_id for chunk_id in manifest["chunks"]]
 
     assert manifest["delete_when_downloaded"] is True
     assert metadata_path.exists()
@@ -258,7 +254,7 @@ def test_delete_when_downloaded_true_does_not_delete_on_invalid_password():
     upload_id = upload.json()["upload_id"]
     manifest = _manifest_for_upload(upload_id, "12345678")
     metadata_path = _metadata_path(upload_id)
-    chunk_paths = [Path(__file__).resolve().parents[2] / "tmp" / "chunks" / chunk_id for chunk_id in manifest["chunks"]]
+    chunk_paths = [local.local_chunks_root() / chunk_id for chunk_id in manifest["chunks"]]
 
     invalid = client.post(f"/v1/downloads/{upload_id}", json={"password": "wrong1"})
     assert invalid.status_code == 401

@@ -2,13 +2,13 @@ import base64
 import hashlib
 import json
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
 
 from app import storage
 from app.config import settings
+from app.storage_adapters import local
 from app.schemas import CreateUploadRequest, E2EEUploadRequest
 from app.use_cases.internal import cleanup_expired_uploads_use_case
 from app.use_cases.uploads import (
@@ -17,10 +17,6 @@ from app.use_cases.uploads import (
     create_upload_stub_use_case,
 )
 
-
-TMP_ROOT = Path(__file__).resolve().parents[2] / "tmp"
-MANIFESTS_ROOT = TMP_ROOT / "manifests"
-CHUNKS_ROOT = TMP_ROOT / "chunks"
 
 DELETE_TOKEN = "test-delete-token-0123456789abcdef"
 
@@ -60,7 +56,7 @@ def _e2ee_request(delete_when_downloaded: bool = True, **overrides) -> E2EEUploa
 
 
 def _cleanup_artifacts(upload_id: str) -> None:
-    manifest_path = MANIFESTS_ROOT / f"{upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload_id}.json"
     if not manifest_path.exists():
         return
 
@@ -69,12 +65,12 @@ def _cleanup_artifacts(upload_id: str) -> None:
     if metadata.get("mode") == "e2ee-client":
         chunk_id = (metadata.get("enc") or {}).get("chunk_id")
         if chunk_id:
-            chunk_path = CHUNKS_ROOT / chunk_id
+            chunk_path = local.local_chunks_root() / chunk_id
             if chunk_path.exists():
                 chunk_path.unlink()
     else:
         for chunk_id in metadata.get("chunk_ids", []):
-            chunk_path = CHUNKS_ROOT / chunk_id
+            chunk_path = local.local_chunks_root() / chunk_id
             if chunk_path.exists():
                 chunk_path.unlink()
 
@@ -128,13 +124,13 @@ def test_create_local_poc_upload_records_chunk_ids_for_cleanup():
         delete_when_downloaded=False,
         file_name="cleanup.txt",
     )
-    manifest_path = MANIFESTS_ROOT / f"{upload.upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload.upload_id}.json"
 
     try:
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
         assert metadata["chunk_ids"]
         for chunk_id in metadata["chunk_ids"]:
-            assert (CHUNKS_ROOT / chunk_id).exists()
+            assert (local.local_chunks_root() / chunk_id).exists()
     finally:
         _cleanup_artifacts(upload.upload_id)
 
@@ -148,7 +144,7 @@ def test_cleanup_expired_uploads_deletes_v1_chunks():
         delete_when_downloaded=False,
         file_name="expired.txt",
     )
-    manifest_path = MANIFESTS_ROOT / f"{upload.upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{upload.upload_id}.json"
 
     try:
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -163,7 +159,7 @@ def test_cleanup_expired_uploads_deletes_v1_chunks():
         assert result["deleted"] >= 1
         assert not manifest_path.exists()
         for chunk_id in chunk_ids:
-            assert not (CHUNKS_ROOT / chunk_id).exists()
+            assert not (local.local_chunks_root() / chunk_id).exists()
     finally:
         _cleanup_artifacts(upload.upload_id)
 
@@ -194,18 +190,18 @@ def test_create_local_poc_upload_deletes_chunks_when_manifest_write_fails(monkey
 
     assert written_chunk_ids
     for chunk_id in written_chunk_ids:
-        assert not (CHUNKS_ROOT / chunk_id).exists()
+        assert not (local.local_chunks_root() / chunk_id).exists()
 
 
 def test_create_client_side_e2ee_upload_creates_manifest_and_chunk():
     result = create_client_side_e2ee_upload_use_case(_e2ee_request())
-    manifest_path = MANIFESTS_ROOT / f"{result.upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{result.upload_id}.json"
 
     try:
         assert manifest_path.exists()
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
         chunk_id = metadata["enc"]["chunk_id"]
-        assert (CHUNKS_ROOT / chunk_id).exists()
+        assert (local.local_chunks_root() / chunk_id).exists()
         assert metadata["delete_when_downloaded"] is True
     finally:
         _cleanup_artifacts(result.upload_id)
@@ -213,7 +209,7 @@ def test_create_client_side_e2ee_upload_creates_manifest_and_chunk():
 
 def test_create_client_side_e2ee_upload_stores_only_hashed_delete_token():
     result = create_client_side_e2ee_upload_use_case(_e2ee_request())
-    manifest_path = MANIFESTS_ROOT / f"{result.upload_id}.json"
+    manifest_path = local.local_manifests_root() / f"{result.upload_id}.json"
 
     try:
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
