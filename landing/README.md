@@ -17,9 +17,7 @@ python3 -m http.server 4173 -d landing
 
 Abre <http://localhost:4173>. La versión inglesa está en `/en/`.
 
-En local, los CTAs apuntan a `https://app.dropwisp.example`. Es un dominio reservado
-para ejemplos: evita que un clic accidental llegue a un servicio real. Los tokens
-`__SITE_URL__` y `__REPO_URL__` se sustituyen durante el deploy.
+Los tokens `__SITE_URL__` y `__REPO_URL__` se sustituyen durante el deploy.
 
 ## Publicar en GitHub Pages
 
@@ -32,17 +30,14 @@ Pasos la primera vez:
 1. Crea el repositorio en GitHub y sube el proyecto.
 2. Entra en **Settings → Pages**.
 3. En **Build and deployment → Source**, elige **GitHub Actions**.
-4. Opcional pero recomendado: en **Settings → Secrets and variables → Actions → Variables**,
-   crea `DROPWISP_APP_URL` con la URL pública de la app
-   (por ejemplo `https://app.tudominio.com`).
-5. Ejecuta el workflow o haz push a `main`.
+4. Ejecuta el workflow o haz push a `main`.
 
 La URL del sitio aparecerá en el job `deploy`. Para un repositorio de proyecto suele ser
 `https://USUARIO.github.io/REPO/`.
 
-> GitHub Pages solo sirve contenido estático. El formulario real de subida y descarga vive
-> en la aplicación; esta landing únicamente enlaza a ella. En repositorios privados,
-> GitHub Pages requiere un plan que lo permita.
+> GitHub Pages solo sirve contenido estático. La aplicación no se publica desde este
+> repositorio; la landing presenta el proyecto y enlaza al código fuente. En repositorios
+> privados, GitHub Pages requiere un plan que lo permita.
 
 ### Variables y tokens
 
@@ -50,11 +45,8 @@ La URL del sitio aparecerá en el job `deploy`. Para un repositorio de proyecto 
 | --- | --- | --- |
 | `__SITE_URL__` | `actions/configure-pages` (`base_url`) | Canonical, hreflang, OG, sitemap y robots |
 | `__REPO_URL__` | `github.server_url` + `github.repository` | Enlaces a GitHub y documentación |
-| `https://app.dropwisp.example` | Variable `DROPWISP_APP_URL` | CTAs de la app |
 
 El workflow copia `landing/` a `_site/`, sustituye los tokens y publica el artefacto.
-Si `DROPWISP_APP_URL` no está definida, verás un aviso en el job y los CTAs quedarán
-apuntando al dominio de ejemplo.
 
 ### Dominio personalizado
 
@@ -96,7 +88,6 @@ Checklist rápido:
 
 - [ ] Los enlaces internos usan los mismos `id` en ES/EN.
 - [ ] Las rutas de assets en inglés empiezan por `../assets/`.
-- [ ] Los enlaces a la app usan `https://app.dropwisp.example` (el workflow los sustituye).
 - [ ] No se añaden scripts, fuentes ni píxeles de terceros.
 - [ ] `canonical`, `hreflang` y `og:url` apuntan a `__SITE_URL__` / `__SITE_URL__en/`.
 
@@ -118,7 +109,7 @@ python3 -m http.server 4173 -d landing
 
 # Comprobar que no hay recursos externos inesperados en el HTML
 rg -n "https?://" landing --glob '*.html' \
-  | rg -v "__SITE_URL__|__REPO_URL__|app\.dropwisp\.example|schema\.org|w3\.org"
+  | rg -v "__SITE_URL__|__REPO_URL__|schema\.org|w3\.org"
 
 # Revisar enlaces y assets locales
 python3 - <<'PY'

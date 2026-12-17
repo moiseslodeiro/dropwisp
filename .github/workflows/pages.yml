@@ -35,7 +35,6 @@ jobs:
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-          APP_URL: ${{ vars.DROPWISP_APP_URL }}
         run: |
           set -euo pipefail
 
@@ -45,7 +44,6 @@ jobs:
           fi
 
           SITE_URL="${BASE_URL%/}/"
-          APP_URL="${APP_URL:-https://app.dropwisp.example}"
 
           escape_sed() {
             printf '%s' "$1" | sed -e 's/[&|\\]/\\&/g'
@@ -53,19 +51,13 @@ jobs:
 
           SITE_URL_ESC="$(escape_sed "$SITE_URL")"
           REPO_URL_ESC="$(escape_sed "$REPO_URL")"
-          APP_URL_ESC="$(escape_sed "$APP_URL")"
-
-          if [ "$APP_URL" = "https://app.dropwisp.example" ]; then
-            echo "::warning title=DROPWISP_APP_URL is not set::Set the repository variable DROPWISP_APP_URL so the CTAs point to the deployed app."
-          fi
 
           rsync -a --exclude "scripts" --exclude "README.md" landing/ _site/
 
           find _site -type f \( -name "*.html" -o -name "*.xml" -o -name "*.txt" \) -print0 \
             | xargs -0 sed -i \
               -e "s|__SITE_URL__|${SITE_URL_ESC}|g" \
-              -e "s|__REPO_URL__|${REPO_URL_ESC}|g" \
-              -e "s|https://app.dropwisp.example|${APP_URL_ESC}|g"
+              -e "s|__REPO_URL__|${REPO_URL_ESC}|g"
 
           if grep -R -n -E "__SITE_URL__|__REPO_URL__" _site \
             --include="*.html" --include="*.xml" --include="*.txt"; then
