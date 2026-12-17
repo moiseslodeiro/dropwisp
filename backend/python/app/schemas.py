@@ -19,6 +19,12 @@ class ApiErrorResponse(BaseModel):
     error: ApiErrorBody
 
 
+class UploadConfigResponse(BaseModel):
+    min_retention_minutes: int
+    max_retention_minutes: int
+    max_file_size_mb: int
+
+
 class CreateUploadRequest(BaseModel):
     fileName: str = Field(min_length=1, max_length=255)
     retentionMinutes: int

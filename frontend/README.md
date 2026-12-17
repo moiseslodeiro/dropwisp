@@ -67,6 +67,11 @@ Writes/updates report in [docs/frontend-bundle-size.md](../docs/frontend-bundle-
 
 - Uploads require a password of at least 8 characters; downloads accept any
   non-empty password so links created before the policy change still work.
+- Retention and file-size limits are read from `GET /v1/config` at load time, so
+  the form matches the deployed backend; if the request fails, it falls back to
+  1–1440 minutes and 50 MB.
+- If the API is served from a different origin than the frontend, set
+  `CORS_ALLOW_ORIGINS` on the backend to the exact frontend origin.
 - Download route is `/d/<short-id>`.
 - Supports two encryption modes from UI:
   - Client-side E2EE (recommended)

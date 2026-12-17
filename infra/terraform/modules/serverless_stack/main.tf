@@ -19,8 +19,10 @@ resource "google_storage_bucket" "chunks" {
   public_access_prevention    = "enforced"
   force_destroy               = false
 
-  versioning {
-    enabled = true
+  # Temporary files must disappear when deleted or expired, so keep no
+  # version history and disable the default 7-day GCS soft-delete window.
+  soft_delete_policy {
+    retention_duration_seconds = 0
   }
 
   logging {
@@ -37,6 +39,7 @@ resource "google_storage_bucket" "chunks" {
     }
   }
 
+  # Cleans up any noncurrent versions created before versioning was disabled.
   lifecycle_rule {
     condition {
       days_since_noncurrent_time = 1
@@ -168,6 +171,11 @@ resource "google_cloud_run_v2_service" "api" {
       env {
         name  = "FRONTEND_BASE_URL"
         value = var.frontend_base_url
+      }
+
+      env {
+        name  = "CORS_ALLOW_ORIGINS"
+        value = var.cors_allow_origins
       }
 
       env {

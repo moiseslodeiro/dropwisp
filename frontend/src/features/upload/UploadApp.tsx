@@ -23,6 +23,8 @@ export function UploadApp() {
     uploadProgress,
     serverStatus,
     maxFileSize,
+    minRetentionMinutes,
+    maxRetentionMinutes,
     fileInputResetKey,
     isValidRetention,
     hasMinPassword,
@@ -62,6 +64,8 @@ export function UploadApp() {
               isInteractionLocked={isInteractionLocked}
               isValidRetention={isValidRetention}
               retentionMinutes={retentionMinutes}
+              minRetentionMinutes={minRetentionMinutes}
+              maxRetentionMinutes={maxRetentionMinutes}
               humanRetention={humanRetention}
               hasMinPassword={hasMinPassword}
               password={password}

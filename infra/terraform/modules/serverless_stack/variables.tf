@@ -93,3 +93,9 @@ variable "public_invoker_member" {
   default     = "allUsers"
   description = "Principal granted Cloud Run invoker role when public invoker is enabled."
 }
+
+variable "cors_allow_origins" {
+  type        = string
+  default     = ""
+  description = "Comma-separated exact origins allowed to call the API cross-origin. Empty keeps same-origin-only."
+}

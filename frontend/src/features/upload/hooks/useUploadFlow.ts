@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { API_BASE, uploadLocalPoc, type EncryptionMode } from "../../../api/client";
+import { API_BASE, fetchUploadConfig, uploadLocalPoc, type EncryptionMode, type UploadConfig } from "../../../api/client";
 
-const MIN_MINUTES = 1;
-const MAX_MINUTES = 24 * 60;
 const MIN_PASSWORD_LENGTH = 8;
-const DEFAULT_MAX_FILE_SIZE_MB = 50;
+const DEFAULT_UPLOAD_CONFIG: UploadConfig = {
+  minRetentionMinutes: 1,
+  maxRetentionMinutes: 24 * 60,
+  maxFileSizeMb: 50
+};
+const DEFAULT_DELETE_WHEN_DOWNLOADED = true;
 
 const DANGEROUS_EXTENSIONS = new Set([
   "exe", "bat", "cmd", "com", "scr", "msi", "dmg", "app", "deb", "rpm",
@@ -18,9 +21,10 @@ export type ServerStatus = "checking" | "online" | "offline";
 
 export function useUploadFlow() {
   const [retentionMinutes, setRetentionMinutes] = useState<number>(60);
+  const [uploadConfig, setUploadConfig] = useState<UploadConfig>(DEFAULT_UPLOAD_CONFIG);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [password, setPassword] = useState<string>("");
-  const [deleteWhenDownloaded, setDeleteWhenDownloaded] = useState<boolean>(true);
+  const [deleteWhenDownloaded, setDeleteWhenDownloaded] = useState<boolean>(DEFAULT_DELETE_WHEN_DOWNLOADED);
   const [encryptionMode, setEncryptionMode] = useState<EncryptionMode>("client");
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -32,12 +36,14 @@ export function useUploadFlow() {
   const [serverStatus, setServerStatus] = useState<ServerStatus>("checking");
   const [fileInputResetKey, setFileInputResetKey] = useState<number>(0);
 
-  const maxFileSize = DEFAULT_MAX_FILE_SIZE_MB;
-  const isValidRetention = retentionMinutes >= MIN_MINUTES && retentionMinutes <= MAX_MINUTES;
+  const minRetentionMinutes = uploadConfig.minRetentionMinutes;
+  const maxRetentionMinutes = uploadConfig.maxRetentionMinutes;
+  const maxFileSize = uploadConfig.maxFileSizeMb;
+  const isValidRetention = retentionMinutes >= minRetentionMinutes && retentionMinutes <= maxRetentionMinutes;
   const hasMinPassword = password.trim().length >= MIN_PASSWORD_LENGTH;
   const selectedName = selectedFile?.name ?? "";
   const isServerDown = serverStatus === "offline";
-  const isInteractionLocked = uploadState !== "idle" || isServerDown;
+  const isInteractionLocked = uploadState === "uploading" || uploadState === "success" || isServerDown;
   const canSubmit = isValidRetention && hasMinPassword && selectedFile !== null && !isInteractionLocked;
 
   const humanRetention = useMemo(() => {
@@ -72,6 +78,32 @@ export function useUploadFlow() {
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadConfig() {
+      const config = await fetchUploadConfig();
+      if (cancelled) {
+        return;
+      }
+      setUploadConfig(config);
+      setRetentionMinutes((previous) => {
+        if (previous < config.minRetentionMinutes) {
+          return config.minRetentionMinutes;
+        }
+        if (previous > config.maxRetentionMinutes) {
+          return config.maxRetentionMinutes;
+        }
+        return previous;
+      });
+    }
+
+    void loadConfig();
+    return () => {
+      cancelled = true;
     };
   }, []);
 
@@ -120,7 +152,7 @@ export function useUploadFlow() {
     setSubmitted(false);
     setSelectedFile(null);
     setPassword("");
-    setDeleteWhenDownloaded(false);
+    setDeleteWhenDownloaded(DEFAULT_DELETE_WHEN_DOWNLOADED);
     setErrorMessage("");
     setFileError("");
     setUploadedUrl("");
@@ -221,6 +253,8 @@ export function useUploadFlow() {
     uploadProgress,
     serverStatus,
     maxFileSize,
+    minRetentionMinutes,
+    maxRetentionMinutes,
     fileInputResetKey,
     isValidRetention,
     hasMinPassword,

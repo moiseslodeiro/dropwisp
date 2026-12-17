@@ -11,6 +11,8 @@ export type UploadFieldsProps = {
   isInteractionLocked: boolean;
   isValidRetention: boolean;
   retentionMinutes: number;
+  minRetentionMinutes: number;
+  maxRetentionMinutes: number;
   humanRetention: string;
   hasMinPassword: boolean;
   password: string;
@@ -183,6 +185,8 @@ export function UploadFields(props: UploadFieldsProps) {
         isControlsDisabled={isControlsDisabled}
         isValidRetention={props.isValidRetention}
         retentionMinutes={props.retentionMinutes}
+        minRetentionMinutes={props.minRetentionMinutes}
+        maxRetentionMinutes={props.maxRetentionMinutes}
         humanRetention={props.humanRetention}
         encryptionMode={props.encryptionMode}
         deleteWhenDownloaded={props.deleteWhenDownloaded}

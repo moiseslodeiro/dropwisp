@@ -45,6 +45,7 @@ Default local settings:
 - `RATE_LIMIT_BACKEND` (`memory` by default; set to `redis` for a distributed limiter)
 - `RATE_LIMIT_REDIS_URL` (Redis/Valkey URL; required when `RATE_LIMIT_BACKEND=redis`)
 - `RATE_LIMIT_REDIS_TIMEOUT_SECONDS` (default: `0.5`)
+- `CORS_ALLOW_ORIGINS` (comma-separated exact browser origins; empty by default so the API stays same-origin only)
 - `MIN_RETENTION_MINUTES`
 - `MAX_RETENTION_MINUTES`
 - `INTERNAL_CLEANUP_TOKEN` (required to authorize `POST /internal/cleanup`)
@@ -86,6 +87,7 @@ Validation is enforced in settings parsing (`Literal["local", "gcs"]`) and guard
 ## API surface (high level)
 
 - Health: `GET /healthz`, `GET /readyz`
+- Active upload limits: `GET /v1/config`
 - Server-side upload/download: `POST /v1/poc/uploads`, `POST /v1/downloads/{id}`
 - Client-side E2EE upload/download: `POST /v1/e2ee/uploads`, `POST /v1/e2ee/downloads/{id}`
 - Cleanup endpoint for scheduler: `POST /internal/cleanup`

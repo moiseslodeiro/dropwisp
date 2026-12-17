@@ -4,6 +4,11 @@ Base path: `/v1`
 
 ## Endpoints
 
+- `GET /v1/config`
+  - Purpose: expose the active upload limits so the client UI matches backend validation.
+  - Response: `200 OK` with `min_retention_minutes`, `max_retention_minutes`, `max_file_size_mb`.
+  - `min_retention_minutes` depends on the environment (1 in dev, 10 in prod by default).
+
 - `POST /v1/uploads`
   - Purpose: contract-preserving upload-init endpoint used by tests and compatibility checks.
   - Body: `fileName`, `retentionMinutes`, mandatory `password`, optional flags.

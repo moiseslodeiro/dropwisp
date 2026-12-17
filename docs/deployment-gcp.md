@@ -22,8 +22,11 @@
   `secretKeyRef` instead of a plaintext container environment value.
 - Cloud Scheduler can still read the token from `terraform.tfvars` to build its
   `X-Cleanup-Token` header; protect the tfvars file and Terraform state accordingly.
-- Buckets use uniform access, enforced public access prevention, and cleanup of
-  noncurrent object versions.
+- Buckets use uniform access and enforced public access prevention. The chunks
+  bucket disables object versioning and sets soft-delete retention to 0 seconds,
+  so expired objects and files removed after download disappear immediately
+  (legacy noncurrent versions are still cleaned by lifecycle). Access logs go to
+  a separate bucket retained for 30 days.
 - The service account receives bucket-scoped object access and secret-scoped
   accessor permissions rather than project-wide roles.
 
@@ -32,7 +35,9 @@
 The limiter defaults to per-instance memory. Set `rate_limit_redis_url` in
 `terraform.tfvars` to enable a shared Redis/Valkey limiter across Cloud Run
 instances (for example Upstash over TLS, or Memorystore with a Serverless VPC
-connector and private egress).
+connector and private egress). If the URL is left empty, each Cloud Run instance
+keeps its own counters, so the effective limit scales with the number of running
+instances (up to 10).
 
 - The URL is stored in Secret Manager and injected with `secretKeyRef`.
 - Terraform sets `RATE_LIMIT_BACKEND=redis` automatically when the URL is non-empty.

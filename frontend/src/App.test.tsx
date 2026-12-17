@@ -2,12 +2,23 @@
 
 import { fireEvent, render, screen } from "@testing-library/preact";
 import { App } from "./App";
-import { uploadLocalPoc } from "./api/client";
+import { fetchUploadConfig, uploadLocalPoc } from "./api/client";
 
 vi.mock("./api/client", () => ({
   uploadLocalPoc: vi.fn(),
+  fetchUploadConfig: vi.fn(),
   API_BASE: ""
 }));
+
+beforeEach(() => {
+  vi.mocked(fetchUploadConfig).mockReset();
+  vi.mocked(fetchUploadConfig).mockResolvedValue({
+    minRetentionMinutes: 1,
+    maxRetentionMinutes: 24 * 60,
+    maxFileSizeMb: 50
+  });
+  vi.mocked(uploadLocalPoc).mockReset();
+});
 
 describe("Upload form", () => {
   it("marks upload credentials to discourage password-save prompts", () => {
@@ -228,5 +239,85 @@ describe("Upload form", () => {
     expect(resetFileInput.files?.length ?? 0).toBe(0);
     expect(screen.queryByLabelText(/upload url/i)).toBeNull();
     expect((screen.getByRole("button", { name: /upload encrypted file/i }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("applies retention and file size limits returned by the backend config endpoint", async () => {
+    vi.mocked(fetchUploadConfig).mockResolvedValueOnce({
+      minRetentionMinutes: 10,
+      maxRetentionMinutes: 1440,
+      maxFileSizeMb: 1
+    });
+
+    render(<App />);
+
+    await screen.findByText(/Max size 1MB/i);
+
+    const retentionInput = screen.getByLabelText(/retention minutes/i) as HTMLInputElement;
+    expect(retentionInput.min).toBe("10");
+
+    fireEvent.input(retentionInput, { target: { value: "5" } });
+    expect(screen.getByText(/Retention must be between 10 minutes and 24 hours/i)).not.toBeNull();
+
+    const fileInput = screen.getByLabelText(/choose file/i) as HTMLInputElement;
+    fireEvent.change(fileInput, {
+      target: {
+        files: [new File([new Uint8Array(2 * 1024 * 1024)], "big.bin", { type: "application/octet-stream" })]
+      }
+    });
+    expect(screen.getByText(/File size exceeds 1MB/i)).not.toBeNull();
+  });
+
+  it("leaves the form editable after a failed upload and lets the user retry", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/healthz")) {
+        return new Response(JSON.stringify({ status: "ok" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+      return new Response("{}", { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    vi.mocked(uploadLocalPoc)
+      .mockRejectedValueOnce(new Error("Upload failed due to a network error."))
+      .mockResolvedValueOnce({
+        upload_id: "id",
+        short_url: "http://localhost:5173/d/id",
+        chunk_strategy: "client-side-e2ee-single"
+      });
+
+    try {
+      render(<App />);
+
+      const fileInput = screen.getByLabelText(/choose file/i) as HTMLInputElement;
+      const passwordInput = screen.getByLabelText(/^password$/i) as HTMLInputElement;
+      fireEvent.change(fileInput, {
+        target: { files: [new File(["content"], "demo.txt", { type: "text/plain" })] }
+      });
+      fireEvent.input(passwordInput, { target: { value: "12345678" } });
+
+      let form = screen.getByRole("button", { name: /upload encrypted file/i }).closest("form");
+      fireEvent.submit(form!);
+
+      expect((await screen.findByRole("alert")).textContent ?? "").toMatch(/network error/i);
+      expect(screen.queryByRole("button", { name: /start new upload/i })).toBeNull();
+      expect(fileInput.disabled).toBe(false);
+      expect(passwordInput.disabled).toBe(false);
+      expect(passwordInput.value).toBe("12345678");
+
+      const retryButton = screen.getByRole("button", { name: /upload encrypted file/i }) as HTMLButtonElement;
+      expect(retryButton.disabled).toBe(false);
+
+      form = retryButton.closest("form");
+      fireEvent.submit(form!);
+
+      await screen.findByLabelText(/upload url/i);
+      expect(uploadLocalPoc).toHaveBeenCalledTimes(2);
+      expect(screen.queryByRole("button", { name: /start new upload/i })).not.toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

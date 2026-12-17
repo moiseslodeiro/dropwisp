@@ -12,3 +12,7 @@ scheduler_cron        = "*/10 * * * *"
 cleanup_token         = "replace-with-long-random-token"
 # Optional distributed rate limiting (e.g. Upstash, Memorystore with VPC egress):
 # rate_limit_redis_url = "rediss://default:password@host:6379/0"
+
+# Exact browser origins allowed to call the API cross-origin (comma-separated).
+# Leave empty for same-origin setups (e.g. Vite dev proxy).
+cors_allow_origins    = ""

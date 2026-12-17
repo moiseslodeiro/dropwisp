@@ -14,7 +14,7 @@ Terraform infrastructure for deploying Dropwisp API to GCP.
 
 - Cloud Run service (API)
 - Artifact Registry repository (Docker images)
-- Cloud Storage bucket (chunks/manifests) with public access prevention and noncurrent-version cleanup
+- Cloud Storage bucket (chunks/manifests) with public access prevention; versioning and soft delete disabled so deleted or expired chunks are removed immediately (access logs are kept in a separate bucket for 30 days)
 - Secret Manager secret + version for the cleanup token
 - Cloud Scheduler cleanup job
 - Least-privilege IAM: bucket-scoped object access and secret-scoped accessor
@@ -58,6 +58,15 @@ Set at least:
 - `bucket_name`
 - `frontend_base_url`
 - `cleanup_token` (shared token used by Cloud Scheduler to call `/internal/cleanup`)
+
+Set `cors_allow_origins` to the exact frontend origin (comma-separated) when the
+static frontend is hosted on a different origin than the Cloud Run API; leave it
+empty for same-origin deployments.
+
+Leaving `rate_limit_redis_url` empty uses per-instance memory rate limits, so the
+effective limit scales with the number of running Cloud Run instances (up to 10).
+Set it for public production deployments; the API falls back to memory buckets if
+Redis becomes unreachable.
 
 ## Validate and apply
 

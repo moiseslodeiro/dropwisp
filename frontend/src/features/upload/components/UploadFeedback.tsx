@@ -47,7 +47,7 @@ export function UploadFeedback(props: UploadFeedbackProps) {
         </StatusBanner>
       ) : null}
 
-      {props.uploadState !== "idle" && props.uploadState !== "uploading" ? (
+      {props.uploadState === "success" ? (
         <button className="btn btn-outline w-full sm:w-auto" type="button" onClick={props.onReset}>
           Start new upload
         </button>

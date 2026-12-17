@@ -7,6 +7,7 @@ Encrypted temporary file sharing app.
 | Component | Purpose | Guide |
 | --- | --- | --- |
 | Frontend | Web app (upload/download UX) | [frontend/README.md](frontend/README.md) |
+| Landing | Bilingual marketing site (GitHub Pages) | [landing/README.md](landing/README.md) |
 | Backend | Python FastAPI service | [backend/python/README.md](backend/python/README.md) |
 | Infrastructure | Terraform for GCP deploy | [infra/README.md](infra/README.md) |
 | Architecture/flows | Cross-cutting docs | [docs/](docs/) |
@@ -51,6 +52,17 @@ npm run dev
 Notes:
 - Dev server proxies `/v1`, `/healthz`, and `/readyz` to `BACKEND_URL` (default `http://127.0.0.1:8080`).
 - Optional direct API base URL can be set with `VITE_API_BASE_URL`.
+
+### Landing page
+
+```bash
+cd landing
+python3 -m http.server 4173
+```
+
+Open <http://localhost:4173> for Spanish and <http://localhost:4173/en/> for English.
+The static site has no build step or runtime dependencies. See
+[landing/README.md](landing/README.md) for GitHub Pages deployment and configuration.
 
 ### Backend (Python)
 
@@ -107,6 +119,7 @@ Backend (`backend/python`):
 - `STORAGE_BACKEND` (`local` or `gcs`, default: `local`)
 - `CHUNK_BUCKET` (required when `STORAGE_BACKEND=gcs`)
 - `FRONTEND_BASE_URL` (used to build share URLs)
+- `CORS_ALLOW_ORIGINS` (comma-separated exact browser origins allowed to call the API cross-origin; empty means same-origin only)
 - `MIN_RETENTION_MINUTES`, `MAX_RETENTION_MINUTES`
 - `MAX_FILE_SIZE_MB` (default: `50`)
 - `MAX_REQUEST_BODY_MB` (default: `0`; derives the HTTP body limit from `MAX_FILE_SIZE_MB`)

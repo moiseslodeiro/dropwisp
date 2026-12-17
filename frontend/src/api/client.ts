@@ -143,6 +143,53 @@ type LocalUploadInput = {
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
+export type UploadConfig = {
+  minRetentionMinutes: number;
+  maxRetentionMinutes: number;
+  maxFileSizeMb: number;
+};
+
+const DEFAULT_UPLOAD_CONFIG: UploadConfig = {
+  minRetentionMinutes: 1,
+  maxRetentionMinutes: 24 * 60,
+  maxFileSizeMb: 50
+};
+
+type UploadConfigResponse = {
+  min_retention_minutes?: number;
+  max_retention_minutes?: number;
+  max_file_size_mb?: number;
+};
+
+export async function fetchUploadConfig(): Promise<UploadConfig> {
+  try {
+    const response = await fetch(`${API_BASE}/v1/config`);
+    if (!response.ok) {
+      return DEFAULT_UPLOAD_CONFIG;
+    }
+
+    const payload = (await response.json()) as UploadConfigResponse | null;
+    const minRetentionMinutes = Number(payload?.min_retention_minutes);
+    const maxRetentionMinutes = Number(payload?.max_retention_minutes);
+    const maxFileSizeMb = Number(payload?.max_file_size_mb);
+
+    if (
+      !Number.isInteger(minRetentionMinutes) ||
+      !Number.isInteger(maxRetentionMinutes) ||
+      !Number.isInteger(maxFileSizeMb) ||
+      minRetentionMinutes < 1 ||
+      maxRetentionMinutes < minRetentionMinutes ||
+      maxFileSizeMb < 1
+    ) {
+      return DEFAULT_UPLOAD_CONFIG;
+    }
+
+    return { minRetentionMinutes, maxRetentionMinutes, maxFileSizeMb };
+  } catch {
+    return DEFAULT_UPLOAD_CONFIG;
+  }
+}
+
 async function encryptClientUploadInWorker(input: {
   fileBytes: Uint8Array;
   fileName: string;

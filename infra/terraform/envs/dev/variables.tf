@@ -35,3 +35,8 @@ variable "rate_limit_redis_url" {
   default   = ""
   sensitive = true
 }
+
+variable "cors_allow_origins" {
+  type    = string
+  default = ""
+}

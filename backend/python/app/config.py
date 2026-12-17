@@ -27,10 +27,21 @@ class Settings(BaseSettings):
     chunk_bucket: str = ""
     # Base URL shown in share links (e.g. https://app.example.com for production).
     frontend_base_url: str = "http://localhost:5173"
+    # Comma-separated exact origins allowed to call the API from a browser.
+    # Empty keeps the default same-origin-only behavior (no CORS headers).
+    cors_allow_origins: str = ""
     # Shared secret required by /internal/cleanup requests.
     internal_cleanup_token: str = ""
 
     model_config = SettingsConfigDict(env_prefix="", extra="ignore")
+
+    def allowed_cors_origins(self) -> list[str]:
+        origins = [
+            origin.strip().rstrip("/")
+            for origin in self.cors_allow_origins.split(",")
+            if origin.strip()
+        ]
+        return list(dict.fromkeys(origins))
 
     def request_body_limit_bytes(self) -> int:
         if self.max_request_body_mb > 0:

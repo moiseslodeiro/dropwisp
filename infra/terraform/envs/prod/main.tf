@@ -29,4 +29,5 @@ module "serverless_stack" {
   scheduler_cron        = var.scheduler_cron
   cleanup_token         = var.cleanup_token
   rate_limit_redis_url  = var.rate_limit_redis_url
+  cors_allow_origins    = var.cors_allow_origins
 }

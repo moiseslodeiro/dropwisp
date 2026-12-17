@@ -89,4 +89,6 @@ Enforcement:
 - Retention validation is environment-dependent:
   - Dev: `1 <= minutes <= 1440`
   - Prod: `10 <= minutes <= 1440`
+- The frontend fetches the active limits from `GET /v1/config` and falls back to
+  `1–1440 minutes` / `50 MB` if the endpoint is unavailable.
 - Cloud deployment target: GCP serverless services via Terraform

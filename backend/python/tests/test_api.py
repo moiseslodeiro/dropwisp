@@ -561,3 +561,35 @@ def test_malformed_manifest_returns_400_instead_of_500():
     finally:
         if manifest_path.exists():
             manifest_path.unlink()
+
+
+def test_upload_config_reflects_environment_limits():
+    original_env = settings.app_env
+    original_max_size = settings.max_file_size_mb
+    original_max_retention = settings.max_retention_minutes
+    try:
+        settings.app_env = "dev"
+        settings.max_file_size_mb = 50
+        settings.max_retention_minutes = 1440
+        response = client.get("/v1/config")
+        assert response.status_code == 200
+        assert response.json() == {
+            "min_retention_minutes": 1,
+            "max_retention_minutes": 1440,
+            "max_file_size_mb": 50,
+        }
+
+        settings.app_env = "prod"
+        settings.max_file_size_mb = 25
+        settings.max_retention_minutes = 720
+        response = client.get("/v1/config")
+        assert response.status_code == 200
+        assert response.json() == {
+            "min_retention_minutes": 10,
+            "max_retention_minutes": 720,
+            "max_file_size_mb": 25,
+        }
+    finally:
+        settings.app_env = original_env
+        settings.max_file_size_mb = original_max_size
+        settings.max_retention_minutes = original_max_retention

@@ -1,12 +1,19 @@
 import { type EncryptionMode } from "../../../api/client";
 
-const MIN_MINUTES = 1;
-const MAX_MINUTES = 24 * 60;
+function formatRetentionLimit(minutes: number): string {
+  if (minutes >= 60 && minutes % 60 === 0) {
+    const hours = minutes / 60;
+    return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+  }
+  return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+}
 
 type UploadAdvancedOptionsProps = {
   isControlsDisabled: boolean;
   isValidRetention: boolean;
   retentionMinutes: number;
+  minRetentionMinutes: number;
+  maxRetentionMinutes: number;
   humanRetention: string;
   encryptionMode: EncryptionMode;
   deleteWhenDownloaded: boolean;
@@ -42,7 +49,9 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
       </summary>
       <div className="px-4 pb-4 pt-3 space-y-4">
         <div className="form-control">
-          <span className="label-text mb-3 text-sm font-semibold tracking-wide text-base-content/75">Retention (1 min to 24h)</span>
+          <span className="label-text mb-3 text-sm font-semibold tracking-wide text-base-content/75">
+            Retention ({formatRetentionLimit(props.minRetentionMinutes)} to {formatRetentionLimit(props.maxRetentionMinutes)})
+          </span>
           <div className="relative">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 z-10 pointer-events-none text-base-content/40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -52,8 +61,8 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
               className={`input input-bordered w-full bg-base-100 text-base-content pl-10 shadow-sm ${props.isValidRetention ? "" : "input-error"}`}
               type="number"
               aria-label="Retention minutes"
-              min={MIN_MINUTES}
-              max={MAX_MINUTES}
+              min={props.minRetentionMinutes}
+              max={props.maxRetentionMinutes}
               step={1}
               value={props.retentionMinutes}
               onInput={props.onRetentionInput}
@@ -64,7 +73,10 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
           </div>
           <span className="mt-2 text-xs text-base-content/70">Selected: {props.humanRetention}</span>
           {!props.isValidRetention ? (
-            <span className="mt-1 text-xs text-error">Retention must be between 1 minute and 24 hours.</span>
+            <span className="mt-1 text-xs text-error">
+              Retention must be between {formatRetentionLimit(props.minRetentionMinutes)} and{" "}
+              {formatRetentionLimit(props.maxRetentionMinutes)}.
+            </span>
           ) : null}
         </div>
 
