@@ -1,0 +1,88 @@
+name: Deploy landing to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "landing/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          APP_URL: ${{ vars.DROPWISP_APP_URL }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BASE_URL:-}" ]; then
+            echo "::error title=Missing Pages URL::actions/configure-pages did not return a base URL. Enable GitHub Pages and set the source to GitHub Actions."
+            exit 1
+          fi
+
+          SITE_URL="${BASE_URL%/}/"
+          APP_URL="${APP_URL:-https://app.dropwisp.example}"
+
+          escape_sed() {
+            printf '%s' "$1" | sed -e 's/[&|\\]/\\&/g'
+          }
+
+          SITE_URL_ESC="$(escape_sed "$SITE_URL")"
+          REPO_URL_ESC="$(escape_sed "$REPO_URL")"
+          APP_URL_ESC="$(escape_sed "$APP_URL")"
+
+          if [ "$APP_URL" = "https://app.dropwisp.example" ]; then
+            echo "::warning title=DROPWISP_APP_URL is not set::Set the repository variable DROPWISP_APP_URL so the CTAs point to the deployed app."
+          fi
+
+          rsync -a --exclude "scripts" --exclude "README.md" landing/ _site/
+
+          find _site -type f \( -name "*.html" -o -name "*.xml" -o -name "*.txt" \) -print0 \
+            | xargs -0 sed -i \
+              -e "s|__SITE_URL__|${SITE_URL_ESC}|g" \
+              -e "s|__REPO_URL__|${REPO_URL_ESC}|g" \
+              -e "s|https://app.dropwisp.example|${APP_URL_ESC}|g"
+
+          if grep -R -n -E "__SITE_URL__|__REPO_URL__" _site \
+            --include="*.html" --include="*.xml" --include="*.txt"; then
+            echo "::error title=Unreplaced token::The static site still contains deployment tokens."
+            exit 1
+          fi
+
+          test -f _site/index.html
+          test -f _site/en/index.html
+
+          echo "Deploying ${SITE_URL}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

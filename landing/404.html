@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#070d18" />
+    <title>404 — Dropwisp</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #e6edf7;
+        background:
+          radial-gradient(800px 500px at 15% 0%, rgba(34, 211, 238, 0.16), transparent 60%),
+          radial-gradient(700px 500px at 90% 10%, rgba(124, 58, 237, 0.22), transparent 60%),
+          #070d18;
+        font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      .wrap {
+        width: min(100%, 620px);
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 40px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .code {
+        font-size: clamp(4.5rem, 18vw, 8rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        background: linear-gradient(118deg, #22d3ee, #3b82f6 52%, #7c3aed);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      h1 {
+        margin: 22px 0 0;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+      }
+
+      p {
+        margin: 10px auto 0;
+        max-width: 460px;
+        color: #9aabc2;
+        font-size: 0.98rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.7rem 1.3rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 0.94rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 160ms ease, filter 160ms ease, background-color 160ms ease;
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(118deg, #0e7490, #1d4ed8 52%, #6d28d9);
+        box-shadow: 0 18px 50px -16px rgba(37, 99, 235, 0.5);
+      }
+
+      .btn-ghost {
+        color: #e6edf7;
+        border-color: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      :focus-visible {
+        outline: 3px solid rgba(34, 211, 238, 0.65);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="brand" id="home-brand" href="./" aria-label="Dropwisp — inicio">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="drop" x1="15" y1="7" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE" />
+              <stop offset="0.52" stop-color="#3B82F6" />
+              <stop offset="1" stop-color="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4C32 4 13 25.6 13 37.4 13 48.6 21.5 57 32 57s19-8.4 19-19.6C51 25.6 32 4 32 4Z" fill="url(#drop)" />
+          <path d="M23.5 39c0-5.6 4.4-9 8.5-9 4.8 0 8.5 3.4 8.5 8.3 0 4.4-3.4 7.4-7.3 7.4-3.2 0-5.7-2.1-5.7-5 0-2.5 1.9-4.2 4.3-4.2 1.9 0 3.3 1.2 3.3 2.9" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Dropwisp</span>
+      </a>
+
+      <div class="code">404</div>
+      <h1>Esta página se perdió por el camino.</h1>
+      <p>Puede que el enlace esté mal escrito, haya caducado o nunca haya existido.</p>
+      <p lang="en">That page took a wrong turn. It may be mistyped, expired, or never existed.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" id="home-es" href="./">Volver al inicio</a>
+        <a class="btn btn-ghost" id="home-en" href="en/" hreflang="en" lang="en">English home</a>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var isEnglish = /\/en(\/|$)/.test(window.location.pathname);
+        var esHome = isEnglish ? "../../" : "./";
+        var enHome = isEnglish ? "../" : "en/";
+        document.getElementById("home-es").setAttribute("href", esHome);
+        document.getElementById("home-en").setAttribute("href", enHome);
+        document.getElementById("home-brand").setAttribute("href", esHome);
+      })();
+    </script>
+  </body>
+</html>

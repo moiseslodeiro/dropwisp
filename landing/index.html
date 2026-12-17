@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dropwisp — Comparte archivos cifrados que caducan</title>
+    <meta
+      name="description"
+      content="Cifra archivos en tu navegador, protégelos con contraseña y comparte enlaces temporales. Sin cuentas, sin cookies y con caducidad automática."
+    />
+    <link rel="canonical" href="__SITE_URL__" />
+    <link rel="alternate" hreflang="es" href="__SITE_URL__" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__en/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__" />
+
+    <meta name="theme-color" content="#070d18" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link
+      rel="preload"
+      href="assets/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dropwisp" />
+    <meta property="og:title" content="Dropwisp — Comparte archivos. No tus secretos." />
+    <meta
+      property="og:description"
+      content="Cifrado en tu navegador, contraseña obligatoria y enlaces que caducan. Sin cuentas ni rastreadores."
+    />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:image" content="__SITE_URL__assets/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dropwisp — Comparte archivos. No tus secretos." />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dropwisp — Comparte archivos. No tus secretos." />
+    <meta
+      name="twitter:description"
+      content="Cifrado en tu navegador, contraseña obligatoria y enlaces que caducan. Sin cuentas ni rastreadores."
+    />
+    <meta name="twitter:image" content="__SITE_URL__assets/og-image.png" />
+    <meta name="twitter:image:alt" content="Dropwisp — Comparte archivos. No tus secretos." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Dropwisp",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Comparte archivos cifrados en el navegador con contraseña y enlaces que caducan.",
+        "url": "__SITE_URL__"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header" id="top">
+      <div class="container nav">
+        <a class="brand" href="./" aria-label="Dropwisp — inicio">
+          <img src="assets/logo.svg" alt="" width="30" height="30" />
+          <span>Dropwisp</span>
+        </a>
+
+        <nav class="nav-links" id="site-nav" aria-label="Navegación principal">
+          <a href="#how">Cómo funciona</a>
+          <a href="#features">Características</a>
+          <a href="#security">Seguridad</a>
+          <a href="#faq">Preguntas</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Idioma">
+            <a href="./" aria-current="page" hreflang="es" lang="es">ES</a>
+            <a href="en/" hreflang="en" lang="en" data-lang-link>EN</a>
+          </div>
+          <a class="btn btn-primary btn-sm nav-cta" href="https://app.dropwisp.example">
+            Abrir Dropwisp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+            data-label-open="Abrir menú"
+            data-label-close="Cerrar menú"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Cifrado de extremo a extremo
+            </p>
+            <h1>
+              Comparte archivos.<br />
+              <span class="gradient-text">No tus secretos.</span>
+            </h1>
+            <p class="lead">
+              Cifra el archivo en tu dispositivo, protege el enlace con una contraseña y elige
+              cuándo debe desaparecer. Sin cuentas ni rastreadores.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="https://app.dropwisp.example">
+                Subir un archivo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#how">Ver cómo funciona</a>
+            </div>
+            <ul class="trust-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Sin registro
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Sin cookies
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Caducidad automática
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="upload-card">
+              <div class="upload-card__head">
+                <span class="upload-card__dots"><i></i><i></i><i></i></span>
+                <span>dropwisp</span>
+                <span class="badge">E2EE</span>
+              </div>
+
+              <div class="dropzone">
+                <span class="dropzone__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 16V4" />
+                    <path d="m7 9 5-5 5 5" />
+                    <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                  </svg>
+                </span>
+                <strong>Arrastra tu archivo</strong>
+                <span>o selecciona uno · máx. 50 MB</span>
+              </div>
+
+              <div class="mock-row">
+                <span class="mock-row__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                    <path d="M14 3v5h5" />
+                  </svg>
+                </span>
+                <span>
+                  <strong>contrato-final.pdf</strong>
+                  <small>2,4 MB · listo para cifrar</small>
+                </span>
+                <span class="mock-row__check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mock-fields">
+                <div class="mock-field">
+                  <span>Contraseña</span>
+                  <strong>••••••••</strong>
+                </div>
+                <div class="mock-field">
+                  <span>Caduca en</span>
+                  <strong>24 horas</strong>
+                </div>
+              </div>
+
+              <div class="mock-progress">
+                <div class="mock-progress__label">
+                  <span>Cifrando en tu navegador…</span>
+                  <span>76 %</span>
+                </div>
+                <div class="mock-progress__track"><i></i></div>
+              </div>
+
+              <div class="mock-link">
+                <span>dropwisp.app/d/x7Kp2m</span>
+                <span class="mock-copy">Copiar</span>
+              </div>
+
+              <p class="upload-card__note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                Cifrado antes de salir de tu dispositivo
+              </p>
+            </div>
+
+            <div class="float-chip float-chip--one">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              AES-256-GCM
+            </div>
+            <div class="float-chip float-chip--two">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+              Enlace listo
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="stats">
+            <div class="stat">
+              <strong>AES-256-GCM</strong>
+              <span>Cifrado autenticado</span>
+            </div>
+            <div class="stat">
+              <strong>600.000</strong>
+              <span>iteraciones PBKDF2</span>
+            </div>
+            <div class="stat">
+              <strong>10 min–24 h</strong>
+              <span>ventana de caducidad</span>
+            </div>
+            <div class="stat">
+              <strong>50 MB</strong>
+              <span>tamaño máximo por archivo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Así de simple</span>
+            <h2>Tres pasos. Cero complicaciones.</h2>
+            <p>
+              De tu escritorio al enlace compartido sin crear una cuenta ni instalar nada. Tú
+              decides cuánto dura y quién puede abrirlo.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step__top">
+                <span class="step__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                    <path d="M14 3v5h5" />
+                    <path d="M12 11v6" />
+                    <path d="M9 14h6" />
+                  </svg>
+                </span>
+                <span class="step__num">01</span>
+              </div>
+              <h3>Elige tu archivo</h3>
+              <p>
+                Selecciona un archivo de hasta 50 MB. Documentos, capturas, contratos o cualquier
+                paquete pequeño que necesites mover.
+              </p>
+            </li>
+
+            <li class="step">
+              <div class="step__top">
+                <span class="step__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="10" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                    <path d="M12 14v2" />
+                  </svg>
+                </span>
+                <span class="step__num">02</span>
+              </div>
+              <h3>Cifra y protege</h3>
+              <p>
+                El cifrado ocurre en tu navegador. Añade una contraseña de al menos 8 caracteres y
+                define cuándo debe caducar el enlace.
+              </p>
+            </li>
+
+            <li class="step">
+              <div class="step__top">
+                <span class="step__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
+                    <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
+                  </svg>
+                </span>
+                <span class="step__num">03</span>
+              </div>
+              <h3>Comparte el enlace</h3>
+              <p>
+                Envía la URL y la contraseña por canales distintos. El archivo desaparece al
+                cumplirse el plazo que hayas elegido.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="features">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="kicker">Privacidad por diseño</span>
+            <h2>Todo lo que necesitas. Nada que sobre.</h2>
+            <p>
+              Dropwisp está pensado para compartir algo puntual sin dejar una copia permanente ni
+              pedir datos de más.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M8 20h8" />
+                  <path d="M12 16v4" />
+                  <path d="m9 10 2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Cifrado en el navegador</h3>
+              <p>
+                AES-256-GCM y PBKDF2 con 600.000 iteraciones. En el modo predeterminado, el
+                contenido se cifra antes de subirse.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="15" r="3" />
+                  <path d="m10.5 12.5 8-8" />
+                  <path d="M17 4l3 3" />
+                  <path d="M14 7l3 3" />
+                </svg>
+              </span>
+              <h3>Contraseña obligatoria</h3>
+              <p>
+                Nadie sin la contraseña puede abrir el enlace. No se guarda en texto claro y no
+                existe un botón de recuperación.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <h3>Caducidad real</h3>
+              <p>
+                Elige entre 10 minutos y 24 horas. Al vencer, el archivo deja de servirse y se
+                elimina según la política del servicio.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4h8v2" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v5" />
+                  <path d="M14 11v5" />
+                </svg>
+              </span>
+              <h3>Enlace de un solo uso</h3>
+              <p>
+                Activa el borrado tras la primera descarga correcta. Útil para credenciales,
+                documentos sensibles o entregas únicas.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="m17 8 5 5" />
+                  <path d="m22 8-5 5" />
+                </svg>
+              </span>
+              <h3>Sin cuentas ni cookies</h3>
+              <p>
+                No hay registro, perfiles ni analítica de terceros. Abres, compartes y sigues con
+                lo tuyo.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="6" rx="2" />
+                  <rect x="3" y="14" width="18" height="6" rx="2" />
+                  <path d="M7 7h.01" />
+                  <path d="M7 17h.01" />
+                </svg>
+              </span>
+              <h3>Hasta 50 MB</h3>
+              <p>
+                Suficiente para documentos, capturas, contratos o paquetes pequeños. Sin
+                suscripciones ni límites sorpresa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="security">
+        <div class="container security-grid">
+          <div class="security-copy">
+            <div class="section-head">
+              <span class="kicker">Seguridad sin humo</span>
+              <h2>Tu contraseña no viaja con el archivo.</h2>
+              <p>
+                En el modo de cifrado del navegador, la clave se deriva en tu dispositivo y el
+                servidor solo recibe bloques cifrados. No necesita conocer la contraseña para
+                almacenar el enlace.
+              </p>
+            </div>
+
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Cifrado AES-256-GCM autenticado
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Derivación de clave PBKDF2 en tu dispositivo
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                El servidor guarda datos cifrados, no el contenido original
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                Caducidad y borrado tras descarga configurables
+              </li>
+            </ul>
+
+            <p class="security-note">
+              <strong>Importante:</strong> si pierdes la contraseña, no hay forma de recuperar el
+              archivo. Es el precio de que nadie más pueda leerlo.
+            </p>
+          </div>
+
+          <div class="security-visual" aria-hidden="true">
+            <div class="security-card">
+              <div class="security-card__head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                Lo que ve el servidor
+                <span class="status">Protegido</span>
+              </div>
+
+              <div class="flow-list">
+                <div class="flow-row">
+                  <span class="flow-row__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                      <path d="M14 3v5h5" />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Archivo</strong>
+                    Bloques cifrados
+                  </span>
+                  <span class="flow-row__state">AES-256</span>
+                </div>
+
+                <div class="flow-row">
+                  <span class="flow-row__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="15" r="3" />
+                      <path d="m10.5 12.5 8-8" />
+                      <path d="M17 4l3 3" />
+                      <path d="M14 7l3 3" />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Contraseña</strong>
+                    Nunca sale del navegador
+                  </span>
+                  <span class="flow-row__state">Local</span>
+                </div>
+
+                <div class="flow-row">
+                  <span class="flow-row__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="6" rx="2" />
+                      <rect x="3" y="14" width="18" height="6" rx="2" />
+                      <path d="M7 7h.01" />
+                      <path d="M7 17h.01" />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Almacenamiento</strong>
+                    Solo datos cifrados
+                  </span>
+                  <span class="flow-row__state">Sin contenido</span>
+                </div>
+
+                <div class="flow-row">
+                  <span class="flow-row__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
+                      <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Enlace</strong>
+                    ID corto + caducidad
+                  </span>
+                  <span class="flow-row__state">Temporal</span>
+                </div>
+              </div>
+
+              <p class="security-card__foot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                La contraseña se usa para derivar la clave en tu navegador.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="kicker">Preguntas frecuentes</span>
+            <h2>Lo que suele preguntarse antes del primer enlace.</h2>
+            <p>Respuestas directas sobre privacidad, caducidad y límites del servicio.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" name="faq">
+              <summary>¿Necesito crear una cuenta?</summary>
+              <div class="faq-body">
+                <p>
+                  No. Dropwisp no tiene registro de usuarios. Solo necesitas el archivo, una
+                  contraseña y las ganas de compartirlo.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Qué pasa cuando el enlace caduca?</summary>
+              <div class="faq-body">
+                <p>
+                  El archivo deja de estar disponible y se elimina según la política de retención
+                  del servicio. Los enlaces caducados no se pueden reactivar.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Dropwisp puede leer mis archivos?</summary>
+              <div class="faq-body">
+                <p>
+                  En el modo de cifrado del navegador, no: el contenido se cifra antes de salir de
+                  tu dispositivo. Existe un modo alternativo de cifrado en servidor para casos
+                  concretos; la interfaz indica cuál está activo.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Cuánto tiempo y qué tamaño puedo compartir?</summary>
+              <div class="faq-body">
+                <p>
+                  La caducidad va de 10 minutos a 24 horas y el límite es de 50 MB por archivo. Los
+                  valores exactos pueden variar según el despliegue.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Puedo hacer que el archivo se borre tras la primera descarga?</summary>
+              <div class="faq-body">
+                <p>
+                  Sí. Activa la opción de un solo uso antes de subir. El archivo se elimina después
+                  de una descarga correcta.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Qué pasa si olvido la contraseña?</summary>
+              <div class="faq-body">
+                <p>
+                  No se puede recuperar. Dropwisp no guarda la contraseña ni una copia legible del
+                  archivo, así que tendrás que subirlo de nuevo con una nueva contraseña.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>¿Hay cookies o rastreadores?</summary>
+              <div class="faq-body">
+                <p>
+                  Esta landing no usa cookies de seguimiento ni analítica de terceros. La
+                  aplicación no depende de redes publicitarias.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-panel">
+            <h2>¿Tienes algo que compartir?</h2>
+            <p>
+              Cifra, protege y comparte en menos de un minuto. Sin cuenta, sin instalación y sin
+              dejar una copia permanente.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="https://app.dropwisp.example">
+                Abrir Dropwisp
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="__REPO_URL__">Ver el código en GitHub</a>
+            </div>
+            <p class="micro-trust">Sin registro · Sin instalación · Cifrado en el navegador</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="./" aria-label="Dropwisp — inicio">
+              <img src="assets/logo.svg" alt="" width="28" height="28" />
+              <span>Dropwisp</span>
+            </a>
+            <p>Archivos temporales, cifrados y bajo tu control. Comparte lo justo y olvídate del resto.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Producto</h3>
+            <ul>
+              <li><a href="#how">Cómo funciona</a></li>
+              <li><a href="#features">Características</a></li>
+              <li><a href="#security">Seguridad</a></li>
+              <li><a href="#faq">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Recursos</h3>
+            <ul>
+              <li><a href="__REPO_URL__">GitHub</a></li>
+              <li><a href="__REPO_URL__#readme">Documentación</a></li>
+              <li><a href="en/" hreflang="en" lang="en" data-lang-link>English version</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Dropwisp. Todos los derechos reservados.</span>
+          <span class="made-with">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="10" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            Hecho con Web Crypto · Sin cookies de seguimiento
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/main.js" defer></script>
+  </body>
+</html>
