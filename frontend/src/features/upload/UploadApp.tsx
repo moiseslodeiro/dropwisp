@@ -5,6 +5,7 @@ import { UploadQuickNotes } from "./components/UploadQuickNotes";
 import { UploadSelectionSummary } from "./components/UploadSelectionSummary";
 import { FeaturePageLayout } from "../shared/components/FeaturePageLayout";
 import { InfoDisclaimer } from "../shared/components/InfoDisclaimer";
+import { StatusBanner } from "../shared/components/StatusBanner";
 import { useUploadFlow } from "./hooks/useUploadFlow";
 
 export function UploadApp() {
@@ -14,6 +15,7 @@ export function UploadApp() {
     password,
     deleteWhenDownloaded,
     encryptionMode,
+    clientEncryptionAvailable,
     submitted,
     errorMessage,
     fileError,
@@ -60,8 +62,15 @@ export function UploadApp() {
               <input type="text" name="username" autoComplete="username" tabIndex={-1} />
               <input type="password" name="password" autoComplete="new-password" tabIndex={-1} />
             </div>
+            {!clientEncryptionAvailable ? (
+              <StatusBanner tone="warning" role="status">
+                <p className="font-semibold">Client-side encryption is not available on this device.</p>
+                <p className="text-xs text-base-content/75">Server-side encryption is selected by default.</p>
+              </StatusBanner>
+            ) : null}
             <UploadFields
               isInteractionLocked={isInteractionLocked}
+              clientEncryptionAvailable={clientEncryptionAvailable}
               isValidRetention={isValidRetention}
               retentionMinutes={retentionMinutes}
               minRetentionMinutes={minRetentionMinutes}

@@ -52,6 +52,7 @@ npm run dev
 Notes:
 - Dev server proxies `/v1`, `/healthz`, and `/readyz` to `BACKEND_URL` (default `http://127.0.0.1:8080`).
 - Optional direct API base URL can be set with `VITE_API_BASE_URL`.
+- Older browsers that do not support ES modules (e.g. older Kindle browsers) need `npm run legacy:serve` in `frontend/` instead of the dev server.
 
 ### Landing page
 
@@ -79,7 +80,7 @@ Server defaults:
 - `HOST=0.0.0.0`
 - `PORT=8080`
 - `STORAGE_BACKEND=local`
-- `FRONTEND_BASE_URL=http://localhost:5173`
+- `FRONTEND_BASE_URL` unset (share URLs use the incoming request host, e.g. `http://<lan-ip>:5173`)
 
 ### Run tests
 
@@ -104,6 +105,16 @@ pytest
 - New uploads require a password of at least 8 characters. Downloads accept any
   non-empty password so older links keep working.
 - Download page route is `/d/<short-id>`.
+- Share URLs use `FRONTEND_BASE_URL` when configured; otherwise they are built
+  from the host and port used to invoke the API (for example a LAN IP instead of
+  `localhost`). The Vite dev proxy preserves the browser's `Host` header.
+- Devices without Web Crypto (`crypto.subtle`, e.g. plain HTTP on a LAN IP) get
+  an upfront notice, have client-side encryption disabled, and default to
+  server-side encryption.
+- Older browsers (such as older Kindle browsers) are supported through the
+  frontend legacy build: `npm run legacy:serve` in `frontend/` builds and
+  previews ES5/nomodule chunks, a plain-CSS fallback theme, and a text logo for
+  browsers without modern CSS/SVG support. `vite dev` remains modern-only.
 - Retention range is environment-dependent:
   - Dev: 1 to 1440 minutes
   - Prod: 10 to 1440 minutes
@@ -118,7 +129,8 @@ Backend (`backend/python`):
 - `PORT` (default: `8080`)
 - `STORAGE_BACKEND` (`local` or `gcs`, default: `local`)
 - `CHUNK_BUCKET` (required when `STORAGE_BACKEND=gcs`)
-- `FRONTEND_BASE_URL` (used to build share URLs)
+- `FRONTEND_BASE_URL` (optional public base URL for share links; when empty,
+  share URLs use the host of the incoming request, e.g. a LAN IP)
 - `CORS_ALLOW_ORIGINS` (comma-separated exact browser origins allowed to call the API cross-origin; empty means same-origin only)
 - `MIN_RETENTION_MINUTES`, `MAX_RETENTION_MINUTES`
 - `MAX_FILE_SIZE_MB` (default: `50`)

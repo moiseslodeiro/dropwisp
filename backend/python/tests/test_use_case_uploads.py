@@ -10,6 +10,7 @@ from app import storage
 from app.config import settings
 from app.storage_adapters import local
 from app.schemas import CreateUploadRequest, E2EEUploadRequest
+from app.shared.identifiers import default_short_url
 from app.use_cases.internal import cleanup_expired_uploads_use_case
 from app.use_cases.uploads import (
     create_client_side_e2ee_upload_use_case,
@@ -84,6 +85,14 @@ def test_create_upload_stub_returns_contract_shape():
     assert result.upload_id == "stub-upload-id"
     assert result.short_url.endswith("/d/stub-upload-id")
     assert result.chunk_strategy == "fixed-size"
+
+
+def test_default_short_url_prefers_configured_frontend_base_url(monkeypatch):
+    monkeypatch.setattr(settings, "frontend_base_url", "https://share.example.com/")
+    assert default_short_url("abc123") == "https://share.example.com/d/abc123"
+
+    monkeypatch.setattr(settings, "frontend_base_url", "")
+    assert default_short_url("abc123", "http://192.168.31.62:5173/") == "http://192.168.31.62:5173/d/abc123"
 
 
 def test_create_upload_stub_rejects_invalid_retention():

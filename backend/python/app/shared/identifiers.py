@@ -4,6 +4,7 @@ from app.config import settings
 import app.storage as storage
 
 BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+FALLBACK_FRONTEND_BASE_URL = "http://localhost:5173"
 
 
 def generate_shortcode(length: int | None = None) -> str:
@@ -12,8 +13,13 @@ def generate_shortcode(length: int | None = None) -> str:
     return "".join(secrets.choice(BASE62_ALPHABET) for _ in range(shortcode_length))
 
 
-def default_short_url(upload_id: str) -> str:
-    return f"{settings.frontend_base_url}/d/{upload_id}"
+def default_short_url(upload_id: str, request_base_url: str = "") -> str:
+    base_url = (
+        settings.frontend_base_url.strip()
+        or request_base_url.strip()
+        or FALLBACK_FRONTEND_BASE_URL
+    ).rstrip("/")
+    return f"{base_url}/d/{upload_id}"
 
 
 def metadata_exists(upload_id: str) -> bool:

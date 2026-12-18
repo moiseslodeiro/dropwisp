@@ -10,6 +10,7 @@ function formatRetentionLimit(minutes: number): string {
 
 type UploadAdvancedOptionsProps = {
   isControlsDisabled: boolean;
+  clientEncryptionAvailable: boolean;
   isValidRetention: boolean;
   retentionMinutes: number;
   minRetentionMinutes: number;
@@ -86,11 +87,13 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
             <button
               type="button"
               onClick={() => props.onEncryptionModeChange("client")}
-              disabled={props.isControlsDisabled}
-              className={`flex flex-col items-start gap-2 rounded-lg border-1 p-4 transition-all cursor-pointer ${
+              disabled={props.isControlsDisabled || !props.clientEncryptionAvailable}
+              className={`flex flex-col items-start gap-2 rounded-lg border-1 p-4 transition-all ${
+                props.clientEncryptionAvailable ? "cursor-pointer hover:border-primary/50" : "cursor-not-allowed opacity-60"
+              } ${
                 props.encryptionMode === "client"
                   ? "border-primary bg-primary/10"
-                  : "border-base-300 bg-base-100 hover:border-primary/50"
+                  : "border-base-300 bg-base-100"
               }`}
             >
               <div className="flex items-center gap-2">
@@ -99,9 +102,17 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
                 <span className="font-semibold text-base-content">Client-side</span>
-                <span className="badge badge-sm badge-primary">Recommended</span>
+                {props.clientEncryptionAvailable ? (
+                  <span className="badge badge-sm badge-primary">Recommended</span>
+                ) : (
+                  <span className="badge badge-sm badge-warning">Unavailable</span>
+                )}
               </div>
-              <p className="text-xs text-base-content/70">Encrypted in your browser. Server can't access files.</p>
+              <p className="text-xs text-base-content/70">
+                {props.clientEncryptionAvailable
+                  ? "Encrypted in your browser. Server can't access files."
+                  : "Not supported on this device."}
+              </p>
             </button>
 
             <button
@@ -122,6 +133,9 @@ export function UploadAdvancedOptions(props: UploadAdvancedOptionsProps) {
                   <line x1="6" y1="18" x2="6" y2="18.01"></line>
                 </svg>
                 <span className="font-semibold text-base-content">Server-side</span>
+                {!props.clientEncryptionAvailable ? (
+                  <span className="badge badge-sm badge-primary">Default</span>
+                ) : null}
               </div>
               <p className="text-xs text-base-content/70">Encrypted on server. Faster processing.</p>
             </button>

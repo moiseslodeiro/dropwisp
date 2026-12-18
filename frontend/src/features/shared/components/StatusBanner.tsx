@@ -1,6 +1,6 @@
 import { type ComponentChildren } from "preact";
 
-type StatusTone = "info" | "success" | "error";
+type StatusTone = "info" | "success" | "warning" | "error";
 
 type StatusBannerProps = {
   tone: StatusTone;
@@ -13,6 +13,7 @@ type StatusBannerProps = {
 const TONE_CLASS_MAP: Record<StatusTone, string> = {
   info: "border-info/30 bg-info/10",
   success: "border-success/30 bg-success/10",
+  warning: "border-warning/30 bg-warning/10",
   error: "border-error/30 bg-error/10"
 };
 

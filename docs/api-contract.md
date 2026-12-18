@@ -34,6 +34,8 @@ Base path: `/v1`
     - `400 retention_invalid`
     - `413 file_too_large`
     - `415 file_type_not_allowed`
+  - `short_url` uses `FRONTEND_BASE_URL` when configured; otherwise it uses the
+    host of the incoming request.
 
 - `POST /v1/e2ee/uploads`
   - Purpose: create client-side end-to-end encrypted upload (ciphertext generated in browser).

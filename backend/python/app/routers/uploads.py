@@ -1,6 +1,7 @@
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from pydantic import ValidationError
 
+from app.config import settings
 from app.shared import rate_limit
 from app.shared.errors import raise_http_error, raise_validation_error
 from app.schemas import CreateUploadRequest, CreateUploadResponse, E2EEUploadRequest
@@ -11,6 +12,13 @@ from app.use_cases.uploads import (
 )
 
 router = APIRouter()
+
+
+def _request_base_url(request: Request) -> str:
+    configured = settings.frontend_base_url.strip()
+    if configured:
+        return configured.rstrip("/")
+    return str(request.base_url).rstrip("/")
 
 
 @router.post("/v1/uploads", response_model=CreateUploadResponse, status_code=202)
@@ -55,6 +63,7 @@ async def create_local_poc_upload(
         retention_minutes=retention_minutes,
         delete_when_downloaded=delete_when_downloaded,
         file_name=(file_name or upload_file.filename or ""),
+        request_base_url=_request_base_url(request),
     )
 
 
@@ -71,7 +80,7 @@ def create_client_side_e2ee_upload(payload: dict, request: Request):
     except ValidationError as exc:
         raise_validation_error(exc, "upload")
 
-    return create_client_side_e2ee_upload_use_case(e2ee_request)
+    return create_client_side_e2ee_upload_use_case(e2ee_request, _request_base_url(request))
 
 
 @router.post("/v1/uploads/{upload_id}/chunks", status_code=202)

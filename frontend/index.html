@@ -9,6 +9,23 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      (function () {
+        var supportsLayers = typeof window.CSSLayerBlockRule !== "undefined";
+        var supportsModernColor =
+          typeof window.CSS !== "undefined" &&
+          typeof window.CSS.supports === "function" &&
+          window.CSS.supports("color", "oklch(0 0 0)") &&
+          window.CSS.supports("color", "color-mix(in oklab, red, blue)");
+        if (!supportsLayers || !supportsModernColor) {
+          document.documentElement.className += " legacy-ui";
+          var legacyCss = document.createElement("link");
+          legacyCss.rel = "stylesheet";
+          legacyCss.href = "/legacy.css";
+          document.head.appendChild(legacyCss);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

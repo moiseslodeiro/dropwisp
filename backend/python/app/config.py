@@ -25,8 +25,9 @@ class Settings(BaseSettings):
     # Storage: "local" uses the filesystem under tmp/; "gcs" uses Google Cloud Storage.
     storage_backend: Literal["local", "gcs"] = "local"
     chunk_bucket: str = ""
-    # Base URL shown in share links (e.g. https://app.example.com for production).
-    frontend_base_url: str = "http://localhost:5173"
+    # Optional public base URL for share links (e.g. https://app.example.com).
+    # Leave empty to derive it from the incoming request host (for example a LAN IP).
+    frontend_base_url: str = ""
     # Comma-separated exact origins allowed to call the API from a browser.
     # Empty keeps the default same-origin-only behavior (no CORS headers).
     cors_allow_origins: str = ""

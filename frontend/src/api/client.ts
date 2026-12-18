@@ -8,6 +8,7 @@ import {
 } from "../crypto/aesgcm";
 import { base64ToBytes, bytesToBase64 } from "../crypto/base64";
 import { utf8Bytes } from "../crypto/bytes";
+import { isClientSideEncryptionAvailable } from "../crypto/capabilities";
 import type { E2EEEnc, E2EEKdf } from "../crypto/types";
 
 type ApiErrorPayload = {
@@ -557,6 +558,10 @@ async function uploadServerSide(input: LocalUploadInput): Promise<CreateUploadRe
 export async function uploadLocalPoc(input: LocalUploadInput): Promise<CreateUploadResponse> {
   if (input.encryptionMode === "server") {
     return uploadServerSide(input);
+  }
+
+  if (!isClientSideEncryptionAvailable()) {
+    throw new Error("Client-side encryption is not available on this device. Use server-side encryption.");
   }
 
   input.onProgress?.(5);

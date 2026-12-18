@@ -49,6 +49,22 @@ npm run build
 npm run preview
 ```
 
+## Legacy browsers
+
+The Vite dev server only serves modern ES module scripts, so older browsers
+(such as older Kindle experimental browsers) show a blank page there. Build and
+serve the production bundle with legacy/nomodule chunks instead:
+
+```bash
+npm run legacy:serve   # builds, then previews on http://0.0.0.0:5174
+```
+
+Stop the dev server first if it is already using port 5174.
+
+Browsers without modern CSS support (`@layer`, `oklch`, `color-mix`) also load
+`public/legacy.css` automatically as a simple fallback theme, and the header
+logo switches to a CSS/text mark instead of the SVG image.
+
 ## Tests
 
 ```bash
@@ -73,9 +89,12 @@ Writes/updates report in [docs/frontend-bundle-size.md](../docs/frontend-bundle-
 - If the API is served from a different origin than the frontend, set
   `CORS_ALLOW_ORIGINS` on the backend to the exact frontend origin.
 - Download route is `/d/<short-id>`.
+- Share URLs built after upload use the requested host (the dev proxy keeps the
+  incoming `Host` header) unless the backend sets `FRONTEND_BASE_URL`.
 - Supports two encryption modes from UI:
-  - Client-side E2EE (recommended)
-  - Server-side encryption
+  - Client-side E2EE (recommended when Web Crypto is available)
+  - Server-side encryption (selected by default, with an upfront warning, when
+    the device cannot encrypt client-side, e.g. over plain HTTP on a LAN IP)
 - Supports optional delete-after-download behavior.
 
 ## Frontend architecture (modular monolith)

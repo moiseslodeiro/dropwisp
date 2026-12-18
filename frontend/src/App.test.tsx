@@ -3,6 +3,7 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
 import { App } from "./App";
 import { fetchUploadConfig, uploadLocalPoc } from "./api/client";
+import { isClientSideEncryptionAvailable } from "./crypto/capabilities";
 
 vi.mock("./api/client", () => ({
   uploadLocalPoc: vi.fn(),
@@ -10,7 +11,12 @@ vi.mock("./api/client", () => ({
   API_BASE: ""
 }));
 
+vi.mock("./crypto/capabilities", () => ({
+  isClientSideEncryptionAvailable: vi.fn(() => true)
+}));
+
 beforeEach(() => {
+  vi.mocked(isClientSideEncryptionAvailable).mockReturnValue(true);
   vi.mocked(fetchUploadConfig).mockReset();
   vi.mocked(fetchUploadConfig).mockResolvedValue({
     minRetentionMinutes: 1,
@@ -152,6 +158,35 @@ describe("Upload form", () => {
     const serverModeButton = screen.getByRole("button", { name: /server-side/i });
     expect(clientModeButton.className).toContain("border-primary");
     expect(serverModeButton.className).toContain("border-base-300");
+  });
+
+  it("warns and defaults to server-side encryption when client encryption is unavailable", async () => {
+    vi.mocked(isClientSideEncryptionAvailable).mockReturnValue(false);
+    vi.mocked(uploadLocalPoc).mockResolvedValueOnce({
+      upload_id: "id",
+      short_url: "http://192.168.31.62:5173/d/id",
+      chunk_strategy: "encrypted-adaptive-size"
+    });
+
+    render(<App />);
+
+    expect(screen.getByText(/client-side encryption is not available on this device/i)).not.toBeNull();
+
+    const clientModeButton = screen.getByRole("button", { name: /client-side/i }) as HTMLButtonElement;
+    const serverModeButton = screen.getByRole("button", { name: /server-side/i });
+    expect(clientModeButton.disabled).toBe(true);
+    expect(serverModeButton.className).toContain("border-primary");
+
+    const fileInput = screen.getByLabelText(/choose file/i) as HTMLInputElement;
+    const passwordInput = screen.getByLabelText(/^password$/i) as HTMLInputElement;
+    fireEvent.change(fileInput, { target: { files: [new File(["content"], "demo.txt", { type: "text/plain" })] } });
+    fireEvent.input(passwordInput, { target: { value: "12345678" } });
+
+    const form = screen.getByRole("button", { name: /upload encrypted file/i }).closest("form");
+    if (form) fireEvent.submit(form);
+
+    await screen.findByLabelText(/upload url/i);
+    expect(uploadLocalPoc).toHaveBeenCalledWith(expect.objectContaining({ encryptionMode: "server" }));
   });
 
   it("sends encryptionMode=server when server-side mode is selected", async () => {

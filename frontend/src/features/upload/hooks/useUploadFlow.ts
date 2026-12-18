@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { API_BASE, fetchUploadConfig, uploadLocalPoc, type EncryptionMode, type UploadConfig } from "../../../api/client";
+import { isClientSideEncryptionAvailable } from "../../../crypto/capabilities";
 
 const MIN_PASSWORD_LENGTH = 8;
 const DEFAULT_UPLOAD_CONFIG: UploadConfig = {
@@ -25,7 +26,10 @@ export function useUploadFlow() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [password, setPassword] = useState<string>("");
   const [deleteWhenDownloaded, setDeleteWhenDownloaded] = useState<boolean>(DEFAULT_DELETE_WHEN_DOWNLOADED);
-  const [encryptionMode, setEncryptionMode] = useState<EncryptionMode>("client");
+  const clientEncryptionAvailable = useMemo(() => isClientSideEncryptionAvailable(), []);
+  const [encryptionMode, setEncryptionModeState] = useState<EncryptionMode>(() =>
+    clientEncryptionAvailable ? "client" : "server"
+  );
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [fileError, setFileError] = useState<string>("");
@@ -142,6 +146,14 @@ export function useUploadFlow() {
     setRetentionMinutes(Number((event.target as HTMLInputElement).value));
   }
 
+  function setEncryptionMode(mode: EncryptionMode) {
+    if (mode === "client" && !clientEncryptionAvailable) {
+      setEncryptionModeState("server");
+      return;
+    }
+    setEncryptionModeState(mode);
+  }
+
   function onPasswordInput(event: Event) {
     setPassword((event.target as HTMLInputElement).value);
   }
@@ -206,6 +218,12 @@ export function useUploadFlow() {
       return;
     }
 
+    if (encryptionMode === "client" && !clientEncryptionAvailable) {
+      setEncryptionModeState("server");
+      setErrorMessage("Client-side encryption is not available on this device. Server-side encryption was selected instead. Please try again.");
+      return;
+    }
+
     const fileToUpload = selectedFile;
     if (!fileToUpload) {
       setErrorMessage("A file is required to upload.");
@@ -244,6 +262,7 @@ export function useUploadFlow() {
     password,
     deleteWhenDownloaded,
     encryptionMode,
+    clientEncryptionAvailable,
     submitted,
     errorMessage,
     fileError,

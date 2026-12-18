@@ -151,6 +151,52 @@ def test_local_poc_upload_writes_file():
     assert data["short_url"].endswith(f"/d/{data['upload_id']}")
 
 
+def test_upload_short_url_uses_request_host():
+    lan_client = TestClient(app, base_url="http://192.168.31.62:5173")
+    response = lan_client.post(
+        "/v1/poc/uploads",
+        files={"upload_file": ("sample.txt", b"lan-upload", "text/plain")},
+        data={
+            "file_name": "sample.txt",
+            "password": "12345678",
+            "retention_minutes": "60",
+            "delete_when_downloaded": "false",
+        },
+    )
+
+    assert response.status_code == 202
+    data = response.json()
+    assert data["short_url"] == f"http://192.168.31.62:5173/d/{data['upload_id']}"
+
+
+def test_e2ee_upload_short_url_uses_request_host():
+    lan_client = TestClient(app, base_url="http://192.168.31.62:5173")
+    response = lan_client.post(
+        "/v1/e2ee/uploads",
+        json={
+            "retention_minutes": 60,
+            "content_type": "text/plain",
+            "delete_when_downloaded": False,
+            "kdf": {
+                "salt_b64": base64.b64encode(b"0123456789abcdef").decode("ascii"),
+                "iterations": 210000,
+            },
+            "enc": {
+                "nonce_b64": base64.b64encode(b"123456789012").decode("ascii"),
+                "ciphertext_b64": base64.b64encode(b"opaque-encrypted-payload").decode("ascii"),
+            },
+            "file_name_enc": {
+                "nonce_b64": base64.b64encode(b"210987654321").decode("ascii"),
+                "ciphertext_b64": base64.b64encode(b"encrypted-name").decode("ascii"),
+            },
+        },
+    )
+
+    assert response.status_code == 202
+    data = response.json()
+    assert data["short_url"] == f"http://192.168.31.62:5173/d/{data['upload_id']}"
+
+
 def test_local_poc_upload_allows_one_minute_retention_in_dev():
     original_env = settings.app_env
     settings.app_env = "dev"

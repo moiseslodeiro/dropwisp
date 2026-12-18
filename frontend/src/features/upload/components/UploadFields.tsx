@@ -9,6 +9,7 @@ type PasswordStrength = "weak" | "medium" | "strong";
 
 export type UploadFieldsProps = {
   isInteractionLocked: boolean;
+  clientEncryptionAvailable: boolean;
   isValidRetention: boolean;
   retentionMinutes: number;
   minRetentionMinutes: number;
@@ -183,6 +184,7 @@ export function UploadFields(props: UploadFieldsProps) {
 
       <UploadAdvancedOptions
         isControlsDisabled={isControlsDisabled}
+        clientEncryptionAvailable={props.clientEncryptionAvailable}
         isValidRetention={props.isValidRetention}
         retentionMinutes={props.retentionMinutes}
         minRetentionMinutes={props.minRetentionMinutes}

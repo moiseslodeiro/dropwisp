@@ -56,6 +56,7 @@ def create_local_poc_upload_use_case(
     retention_minutes: int,
     delete_when_downloaded: bool,
     file_name: str,
+    request_base_url: str = "",
 ) -> CreateUploadResponse:
     resolved_file_name = file_name.strip()
 
@@ -130,7 +131,7 @@ def create_local_poc_upload_use_case(
 
     return CreateUploadResponse(
         upload_id=upload_id,
-        short_url=default_short_url(upload_id),
+        short_url=default_short_url(upload_id, request_base_url),
         chunk_strategy="encrypted-adaptive-size",
     )
 
@@ -145,7 +146,10 @@ def _decode_b64_or_error(value: str, field: str) -> bytes:
         raise_http_error(400, "invalid_payload", f"{field} is not valid base64.")
 
 
-def create_client_side_e2ee_upload_use_case(request: E2EEUploadRequest) -> CreateUploadResponse:
+def create_client_side_e2ee_upload_use_case(
+    request: E2EEUploadRequest,
+    request_base_url: str = "",
+) -> CreateUploadResponse:
     validate_retention_or_error(request.retention_minutes)
 
     salt = _decode_b64_or_error(request.kdf.salt_b64, "KDF salt")
@@ -247,6 +251,6 @@ def create_client_side_e2ee_upload_use_case(request: E2EEUploadRequest) -> Creat
 
     return CreateUploadResponse(
         upload_id=upload_id,
-        short_url=default_short_url(upload_id),
+        short_url=default_short_url(upload_id, request_base_url),
         chunk_strategy="client-side-e2ee-single",
     )

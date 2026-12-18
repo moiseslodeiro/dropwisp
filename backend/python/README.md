@@ -28,7 +28,7 @@ Default local settings:
 - `HOST=0.0.0.0`
 - `PORT=8080`
 - `STORAGE_BACKEND=local`
-- `FRONTEND_BASE_URL=http://localhost:5173`
+- `FRONTEND_BASE_URL` unset (share URLs use the incoming request host)
 
 ## Environment variables
 
@@ -37,7 +37,7 @@ Default local settings:
 - `PORT`
 - `STORAGE_BACKEND` (`local` or `gcs`)
 - `CHUNK_BUCKET` (required when `STORAGE_BACKEND=gcs`)
-- `FRONTEND_BASE_URL`
+- `FRONTEND_BASE_URL` (optional public base URL for share links; leave empty to derive the URL from the incoming request host, e.g. a LAN IP)
 - `SHORTCODE_LENGTH`
 - `MAX_FILE_SIZE_MB`
 - `MAX_REQUEST_BODY_MB` (0 derives the HTTP body limit from `MAX_FILE_SIZE_MB`)
@@ -63,6 +63,8 @@ Default local settings:
   per-instance memory buckets instead of failing downloads.
 - In production (`APP_ENV!=dev`), `X-Forwarded-For` should only be trusted when the
   service runs behind a proxy that appends the real client IP (Cloud Run does).
+- Share links use `FRONTEND_BASE_URL` when set; when it is empty, `short_url` is
+  built from the incoming request host and port (for example a LAN IP).
 - E2EE single-use deletion uses a client-generated token: the server stores only its
   SHA-256 hash and an encrypted copy, and never exposes the plaintext token.
 - New uploads require passwords of at least 8 characters. Downloads accept any

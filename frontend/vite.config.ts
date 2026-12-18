@@ -1,6 +1,7 @@
 import { defineConfig } from "vitest/config";
 import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
+import legacy from "@vitejs/plugin-legacy";
 
 // Vite loads .env before evaluating vite.config.ts, so process.env is populated here.
 const backendTarget = process.env.BACKEND_URL || "http://127.0.0.1:8080";
@@ -11,19 +12,29 @@ const appVersion =
   "dev";
 
 export default defineConfig({
-  plugins: [preact(), tailwindcss()],
+  plugins: [
+    preact(),
+    tailwindcss(),
+    legacy({
+      // Produce a nomodule ES5/SystemJS bundle for older browsers that do not
+      // support ES modules (e.g. older Kindle experimental browsers).
+      targets: ["defaults", "ie 11"],
+      additionalLegacyPolyfills: ["whatwg-fetch"]
+    })
+  ],
   define: {
     __APP_VERSION__: JSON.stringify(appVersion)
   },
   server: {
     proxy: {
-      "/v1": { target: backendTarget, changeOrigin: true },
-      "/healthz": { target: backendTarget, changeOrigin: true },
-      "/readyz": { target: backendTarget, changeOrigin: true }
+      // Preserve the original Host header so share URLs reflect the host the
+      // user actually invoked (e.g. a LAN IP instead of localhost).
+      "/v1": { target: backendTarget, changeOrigin: false },
+      "/healthz": { target: backendTarget, changeOrigin: false },
+      "/readyz": { target: backendTarget, changeOrigin: false }
     }
   },
   build: {
-    target: "es2020",
     sourcemap: false,
     cssCodeSplit: true,
     minify: "esbuild"
